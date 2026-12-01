@@ -1,0 +1,1131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registro 1·10·2026 · v0.5</title>
+<meta name="description" content="Qué se hizo en blockchain el 1 de octubre de 2026: el comodato Klemm (CI-01) registrado en IPFS y en Ethereum, en el contrato propio FG2105.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@300;400;500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --paper:#E7E6E1; --paper-2:#DCDBD5; --plane:#EFEEE9;
+  --stone:#8D8C87; --stone-2:#81807B; --on-stone:#141413; --on-stone-2:#2E2E2B; --on-stone-3:#4E4D49;
+  --ink:#121211; --ink-2:#46463F; --ink-3:#86857E; --line:#BDBCB5; --faint:#D2D1CA;
+  --sig:#D4E030; --sig-2:#B9C41E; --iron:#A3452B; --red:#E0261C;
+  --black:#0D0D0C; --on-black:#E7E6E1; --on-black-3:#7A7973;
+  --chk-a:#DEDEDA; --chk-b:#E8E8E4;
+  --grot:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --type:'Courier Prime','Courier New',Courier,monospace;
+  --grain:.55;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121211; --paper-2:#1A1A18; --plane:#171715;
+    --stone:#2A2A27; --stone-2:#31312D; --on-stone:#E0DFD8; --on-stone-2:#B3B2AA; --on-stone-3:#86857E;
+    --ink:#E3E2DB; --ink-2:#A9A8A0; --ink-3:#6E6D66; --line:#36362F; --faint:#24241F;
+    --iron:#D26C4D; --red:#FF4A3D; --black:#070707; --chk-a:#191918; --chk-b:#1E1E1C; --grain:.3;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121211; --paper-2:#1A1A18; --plane:#171715;
+  --stone:#2A2A27; --stone-2:#31312D; --on-stone:#E0DFD8; --on-stone-2:#B3B2AA; --on-stone-3:#86857E;
+  --ink:#E3E2DB; --ink-2:#A9A8A0; --ink-3:#6E6D66; --line:#36362F; --faint:#24241F;
+  --iron:#D26C4D; --red:#FF4A3D; --black:#070707; --chk-a:#191918; --chk-b:#1E1E1C; --grain:.3;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--grot);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .45s,color .45s}
+html.fine,html.fine *{cursor:none!important}
+::selection{background:var(--sig);color:#121211}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.type{font-family:var(--type)}
+.cap{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;line-height:1.25}
+#grain{position:fixed;inset:0;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;z-index:90;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+:root[data-theme="dark"] #grain{mix-blend-mode:screen}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #grain{mix-blend-mode:screen}}
+
+/* ── running header / footer (libro) ───────── */
+.run{position:fixed;left:0;right:0;z-index:80;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;padding:14px 22px;
+  color:var(--ink);pointer-events:none;transition:color .3s}
+.run.inv{color:#E7E6E1}
+.run.blend{color:#fff;mix-blend-mode:difference}
+.sec.stone~.run,.run.stone{color:var(--on-stone)}
+.run>*{pointer-events:auto}
+.run.top{top:0}
+.run.bot{bottom:0;align-items:end}
+.run .c{text-align:center}
+.run .r{text-align:right;display:flex;justify-content:flex-end;gap:18px;align-items:flex-start}
+.run .b::before{content:"●";font-size:7px;vertical-align:2px;margin-right:6px}
+.run button{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--sig);z-index:81;width:0}
+@media (max-width:760px){.run{padding:10px 14px;gap:10px}.run .c{display:none}.run{grid-template-columns:1fr 1fr}.run .r{gap:12px}#openaud .w{display:none}}
+
+/* ── índice overlay ─────────────────────────── */
+#idx{position:fixed;inset:0;z-index:95;background:var(--black);color:var(--on-black);display:grid;place-items:center;
+  opacity:0;pointer-events:none;transition:opacity .45s}
+#idx.on{opacity:1;pointer-events:auto}
+#idx ol{list-style:none;margin:0;padding:0;text-align:center}
+#idx li a{display:grid;grid-template-columns:52px auto;gap:14px;justify-content:center;text-decoration:none;padding:6px 0;
+  font-size:clamp(16px,2.2vw,22px);font-weight:300;letter-spacing:.01em;color:var(--on-black-3);transition:color .2s}
+#idx li a span{font-family:var(--mono);font-size:12px;padding-top:.5em;text-align:right}
+#idx li a:hover,#idx li a.cur{color:var(--on-black)}
+#idx li a.cur span{color:var(--sig)}
+#idx .x{position:absolute;top:16px;right:22px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+
+/* ── estructura de sección ──────────────────── */
+.sec{position:relative;padding:130px 0 120px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px;position:relative}
+.sh{display:grid;grid-template-columns:minmax(170px,auto) minmax(0,1fr) auto;gap:10px 34px;align-items:start;margin-bottom:46px}
+.code{font-weight:300;font-size:clamp(54px,8.4vw,128px);line-height:.8;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.sh h2{font-weight:400;font-size:clamp(22px,2.3vw,32px);line-height:1.08;letter-spacing:-.01em;margin:.15em 0 0;max-width:17ch;text-wrap:balance}
+.sh .mt{text-align:right;color:var(--ink-3)}
+.lead{font-weight:600;font-size:13px;line-height:1.35;letter-spacing:.01em;text-transform:uppercase;max-width:40ch;margin:0 0 14px}
+p{margin:0 0 14px;max-width:62ch;text-wrap:pretty;color:var(--ink-2)}
+.paren{position:relative;padding:0 26px;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;font-weight:500;max-width:46ch}
+.paren::before,.paren::after{position:absolute;top:-.12em;font-size:5.6em;line-height:1;font-weight:200;letter-spacing:0}
+.paren::before{content:"(";left:-4px}
+.paren::after{content:")";right:-4px}
+.arrow{display:inline-block;font-weight:200;font-size:34px;line-height:1}
+.note{font-family:var(--type);font-size:13px;color:var(--ink-3);max-width:66ch}
+.sec.stone{background:var(--stone);color:var(--on-stone)}
+.sec.stone p{color:var(--on-stone-2)}
+.sec.stone .sh .mt{color:var(--on-stone-3)}
+.sec.black{background:var(--black);color:var(--on-black)}
+.sec.black p{color:#b5b4ad}
+.sec.black .sh .mt{color:var(--on-black-3)}
+.sec.check{background-color:var(--chk-b);background-image:conic-gradient(var(--chk-a) 25%,transparent 0 50%,var(--chk-a) 0 75%,transparent 0);background-size:18px 18px}
+@media (max-width:760px){
+  .sec{padding:92px 0 80px}.wrap{padding:0 16px}
+  .sh{grid-template-columns:1fr;gap:10px;margin-bottom:30px}.sh .mt{text-align:left}
+}
+[data-r]{opacity:0;transform:translateY(16px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+[data-r].in{opacity:1;transform:none}
+
+/* ── slots de imagen (mockups) ──────────────── */
+.slot{position:relative;margin:0;overflow:hidden;background:#3a3a37}
+.slot img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.12) brightness(.96)}
+.slot img.sc{object-position:0 0;filter:grayscale(1) contrast(1.04)}
+.slot .lab{position:absolute;left:8px;bottom:7px;right:8px;font-family:var(--type);font-size:11px;line-height:1.25;color:#fff;mix-blend-mode:difference}
+.slot .ht{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.55;background:radial-gradient(circle at center,#000 .55px,transparent .95px) 0 0/3px 3px}
+
+/* ── v0.4 · auditoría de datos simulados (recuadro rojo) ── */
+.sim{position:relative}
+.sim::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--red);pointer-events:none;z-index:5}
+.sim::before{content:"SIM " attr(data-sn);position:absolute;top:0;left:0;background:var(--red);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.08em;padding:2px 6px;z-index:6;line-height:1.2;white-space:nowrap}
+.sim.txt{display:inline;padding:0 3px;outline:2px solid var(--red);outline-offset:2px;background:rgba(224,38,28,.07)}
+.sim.txt::after{display:none}
+.sim.txt::before{position:static;display:inline-block;margin-right:5px;vertical-align:1px;padding:1px 4px}
+.hero .ph.sim::before{top:86px;left:30px}
+@media (max-width:900px){.hero .ph.sim::before{top:60px;left:24px}}
+html[data-audit="off"] .sim::before,html[data-audit="off"] .sim::after,html[data-audit="off"] .simg{display:none}
+html[data-audit="off"] .sim.txt{outline:none;background:none}
+#audit{position:fixed;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--paper);color:var(--ink);border-left:2px solid var(--red);z-index:96;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);overflow:auto;padding:64px 22px 40px}
+#audit.on{transform:none}
+#audit h3{font-weight:400;font-size:24px;margin:0 0 6px;letter-spacing:-.01em}
+#audit h3::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid var(--red);margin-right:10px;vertical-align:-1px}
+#audit .sub{font-family:var(--type);font-size:12px;color:var(--ink-2);margin-bottom:16px;max-width:none}
+#audit .sub code{font-family:var(--mono);font-size:11px}
+#audit label{display:flex;gap:8px;align-items:center;margin-bottom:16px;cursor:pointer}
+#audit label input{accent-color:var(--red)}
+#audit ol{list-style:none;margin:0;padding:0}
+#audit li{display:grid;grid-template-columns:40px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--faint);font-size:12.5px;cursor:pointer;line-height:1.4}
+#audit li:hover{background:rgba(224,38,28,.06)}
+#audit li b{font-family:var(--mono);font-weight:500;color:var(--red);font-size:11px;padding-top:2px}
+#audit li small{display:block;font-family:var(--mono);color:var(--ink-3);font-size:10px;margin-top:3px;letter-spacing:.04em;text-transform:uppercase}
+#audit .x{position:absolute;top:16px;right:22px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+#audit .leg{margin-top:26px;border-top:1px solid var(--ink);padding-top:12px;font-family:var(--type);font-size:11.5px;color:var(--ink-3)}
+
+/* ── v0.4 · retícula (cursor), ayuda, grilla, cinta ── */
+#cur{position:fixed;left:0;top:0;pointer-events:none;z-index:99;mix-blend-mode:difference;opacity:0;transition:opacity .3s}
+#cur.on{opacity:1}
+#cur b{display:block;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #fff;border-radius:50%;position:relative;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#cur b::before,#cur b::after{content:"";position:absolute;background:#fff;left:50%;top:50%;transition:opacity .2s}
+#cur b::before{width:1px;height:9px;margin:-4.5px 0 0 -.5px}#cur b::after{height:1px;width:9px;margin:-.5px 0 0 -4.5px}
+#cur.act b{transform:scale(1.7)}#cur.act b::before,#cur.act b::after{opacity:0}
+#cur.dn b{transform:scale(.75)}
+#cur i{position:absolute;left:0;top:24px;transform:translateX(-50%);font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#fff;opacity:0;transition:opacity .2s}
+#cur.lab i{opacity:1}
+@media (pointer:coarse){#cur{display:none}}
+#segs{position:fixed;left:0;right:0;top:0;height:8px;z-index:82;pointer-events:none}
+#segs a{position:absolute;top:0;width:1px;height:7px;padding:0 4px;background:var(--ink);background-clip:content-box;opacity:.45;pointer-events:auto;transition:opacity .2s}
+#segs a:hover{opacity:1;height:10px}
+#grid{position:fixed;inset:0;z-index:89;pointer-events:none;display:none}
+#grid.on{display:block}
+#grid div{max-width:1320px;height:100%;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+#grid div i{background:rgba(224,38,28,.06);border-left:1px solid rgba(224,38,28,.3);border-right:1px solid rgba(224,38,28,.3)}
+#help{position:fixed;left:50%;bottom:58px;transform:translate(-50%,10px);background:var(--black);color:var(--on-black);font-family:var(--mono);font-size:11px;padding:14px 18px;z-index:97;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;display:grid;grid-template-columns:auto auto;gap:5px 20px;white-space:nowrap}
+#help.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#help b{font-weight:500;color:var(--sig)}
+.tick{overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:9px 0;white-space:nowrap;color:var(--ink-2)}
+.tick .tk{display:inline-flex;animation:tk 70s linear infinite;will-change:transform}
+.tick:hover .tk{animation-play-state:paused}
+.tick .tk>span{flex:none;padding-right:40px}
+.tick .tk>span i{font-style:normal;color:var(--iron);padding:0 14px}
+@keyframes tk{to{transform:translateX(-50%)}}
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.sp .w span{display:inline-block;transform:translateY(108%);transition:transform .95s cubic-bezier(.2,.8,.2,1)}
+.in .sp .w span,.sp.in .w span{transform:none}
+.mgw{position:relative}
+.mg{position:absolute;right:0;top:4px;width:214px;font-family:var(--type);font-size:11.5px;line-height:1.4;color:var(--ink-3);border-left:1px solid var(--ink-3);padding-left:12px;margin:0}
+.mg a{text-decoration:none;color:var(--iron)}
+.sec.stone .mg{color:var(--on-stone-3);border-color:var(--on-stone-3)}
+.sec.stone .mg a{color:var(--on-stone)}
+@media (max-width:1100px){.mg{display:none}}
+#helix .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.8s cubic-bezier(.2,.8,.2,1) .4s}
+.hx-wrap.in #helix .dr{stroke-dashoffset:0}
+.alt .en{transition:opacity .25s}
+.alt:hover .en{opacity:.45}.alt .en:hover{opacity:1}
+.alt .en:hover .nm b{color:var(--sig)}
+.film.sheet{flex-wrap:wrap;overflow:visible;scroll-snap-type:none;cursor:auto;padding-top:30px}
+.film.sheet .fc{margin:0 18px 18px 0}
+.filmnav button.on{border-color:var(--sig);color:var(--sig)}
+@supports (animation-timeline: view()){
+  .hero .ph .rock{transform:scale(1.18);animation:rockpar linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes rockpar{to{transform:scale(1.18) translateY(12%)}}
+  .sh .code{animation:codepar linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes codepar{from{transform:translateX(-.12em)}to{transform:none}}
+}
+
+/* ── 00 portada ─────────────────────────────── */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.hero .ph{position:relative;background:#2c2c2a;overflow:hidden;color:#fff}
+.hero .ph .rock{position:absolute;inset:0;width:100%;height:100%}
+.hero .ph .code{position:absolute;left:24px;bottom:58px;font-size:clamp(90px,15vw,230px);color:#fff;mix-blend-mode:difference}
+.hero .ph .paren{position:absolute;left:30px;top:120px;color:#fff;max-width:36ch;font-size:10.5px}
+.hero .ph .paren+.arrow{position:absolute;left:calc(30px + 36ch + 60px);top:150px;color:#fff}
+.hero .ph .lab{position:absolute;right:16px;bottom:58px;font-family:var(--type);font-size:11px;color:#fff;opacity:.75;text-align:right}
+.hero .tx{padding:120px 34px 70px;display:flex;flex-direction:column;gap:34px}
+.hero h1{font-weight:300;font-size:clamp(40px,5.4vw,84px);line-height:.94;letter-spacing:-.035em;margin:0;max-width:10ch}
+.hero h1 em{font-style:normal;color:var(--ink-3)}
+.hero .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 36px;color:var(--ink-3)}
+.hero .meta b{display:block;color:var(--ink);font-weight:500}
+.toc{list-style:none;margin:auto 0 0;padding:0;columns:2;column-gap:28px}
+.toc li a{display:grid;grid-template-columns:44px 1fr;text-decoration:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:5px 0;border-top:1px solid var(--faint);break-inside:avoid}
+.toc li a span{font-family:var(--mono);font-weight:400;color:var(--ink-3)}
+.toc li a:hover{color:var(--iron)}
+.seal{border-top:1px solid var(--ink);padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:baseline}
+.seal .hx{font-family:var(--mono);font-size:clamp(12px,1.05vw,14px);letter-spacing:.06em;word-break:break-all;line-height:1.35}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero .ph{min-height:72vh}.hero .tx{padding:44px 16px 70px}.hero .ph .paren+.arrow{display:none}.hero .ph .paren{left:24px;right:24px;top:92px}.seal{grid-template-columns:1fr}}
+
+/* ── 01 tres actos (cascada) ────────────────── */
+.casc{display:grid;grid-template-columns:3fr 2fr 3fr;gap:12px;margin:10px 0 40px;align-items:stretch}
+.casc .fr{position:relative;border:1px solid var(--ink);padding:38px 12px 12px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;min-width:0}
+.casc .fr>span{position:absolute;top:8px;left:10px;font-size:13px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.casc .fr>i{position:absolute;top:9px;right:10px;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.casc .im{position:relative;height:200px;min-width:0;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.facts h4{font-weight:500;font-size:19px;letter-spacing:.01em;text-transform:uppercase;margin:0 0 18px}
+.facts .f{font-family:var(--type);font-size:13px;line-height:1.4;margin-bottom:18px}
+.facts .f b{display:block;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.facts .f i{font-style:normal;color:var(--ink-3)}
+.lede1{max-width:62ch;margin:0 0 34px}
+.facts h4 .an{display:inline-block;width:1.4em;color:var(--iron)}
+.facts h4 small{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.facts .lk{display:flex;flex-direction:column;gap:6px;margin-top:4px;padding-top:12px;border-top:1px solid var(--faint)}
+.facts .lk a{font-family:var(--mono);font-size:11.5px;text-decoration:underline;text-decoration-color:var(--iron);text-underline-offset:3px}
+.facts .lk a::after{content:" ↗";color:var(--iron)}
+.facts .lk a:hover{color:var(--iron)}
+.hnote{max-width:66ch;margin-top:26px;background:var(--paper);padding:14px 16px}
+.hnote p{margin:0 0 10px;font-size:14px}
+.hnote .lk2{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0}
+.hnote .lk2 a{font-family:var(--mono);font-size:11.5px;text-decoration:underline;text-decoration-color:var(--iron);text-underline-offset:3px}
+.hnote .lk2 a::after{content:" ↗";color:var(--iron)}
+.route{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
+.route li{padding:12px 14px 0 0;position:relative;min-width:0}
+.route li+li::before{content:"→";position:absolute;left:-14px;top:12px;color:var(--iron)}
+.route li+li{padding-left:8px}
+.route b{display:block;font-weight:500;font-size:13px}
+.route span{display:block;font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:2px}
+@media (max-width:860px){.route{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:14px}.route li:nth-child(odd)::before{display:none}.route li:nth-child(odd){padding-left:0}}
+@media (max-width:1100px){.casc{grid-template-columns:1fr}.casc .im{height:160px}}
+@media (max-width:860px){.casc .fr{grid-auto-flow:row;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-columns:auto}.casc .im{height:150px}.facts{grid-template-columns:1fr}}
+
+/* ── 02 isometría ───────────────────────────── */
+.isoscroll{position:relative;height:330vh}
+.isostage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.75fr);gap:20px;align-items:center;max-width:1320px;margin:0 auto;padding:60px 28px 50px}
+#iso{width:100%;height:100%;max-height:calc(100vh - 110px);display:block}
+#iso text{font-family:var(--grot)}
+#iso .pl{transition:opacity .5s}
+#iso .pl.dim{opacity:.22}
+#iso .ptr{transition:opacity .5s}
+#iso .ptr.dim{opacity:.18}
+#iso .flow{animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.steps{position:relative;padding-left:22px;border-left:1px solid var(--ink)}
+.steps::after{content:"";position:absolute;left:-4px;bottom:-1px;border:4px solid transparent;border-top:7px solid var(--ink)}
+.st{padding:9px 0 12px;color:var(--ink-3);transition:color .4s}
+.st .cap{display:flex;gap:10px}
+.st h5{font-weight:500;font-size:15px;margin:3px 0 3px;color:inherit}
+.st p{font-size:12.5px;margin:0;color:inherit;max-height:0;overflow:hidden;transition:max-height .6s}
+.st.on{color:var(--ink)}
+.st.on p{max-height:140px;color:var(--ink-2)}
+.st.on .cap span:first-child{background:var(--sig);color:#121211;padding:0 4px}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:20px}
+.legend div{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--faint);font-size:12.5px}
+.legend b{font-family:var(--mono);font-weight:500;font-size:11px;width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center}
+.legend span small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--ink-3);word-break:break-all}
+@media (max-width:860px){.isoscroll{height:300vh}.isostage{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:8px;padding:56px 12px 40px}#iso{height:auto;max-height:62vh}.steps{padding-left:14px}.st{display:none;padding:4px 0}.st.on{display:block}.legend{grid-template-columns:1fr}}
+
+/* ── 03 escala / altitud ────────────────────── */
+.spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.spread .lp{background:var(--paper);color:var(--ink);padding:26px;position:relative}
+.spread .rp{background:var(--stone-2);color:var(--on-stone);padding:26px 26px 20px;position:relative;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.012 .04' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>")}
+.spread .folio{position:absolute;bottom:10px;font-size:11px;font-weight:500}
+.spread .lp .folio{left:26px}.spread .rp .folio{right:26px}
+.alt{position:relative;height:560px;margin:4px 0 28px;font-size:11.5px;line-height:1.3}
+.alt .ax{position:absolute;left:0;font-family:var(--grot);color:var(--on-stone)}
+.alt .en{position:absolute;width:44%;}
+.alt .en .nm{display:flex;gap:4px;align-items:baseline}
+.alt .en .nm b{font-weight:500;white-space:nowrap}
+.alt .en .nm i{flex:1;border-bottom:1px dotted var(--on-stone-2);transform:translateY(-3px);min-width:10px}
+.alt .en .nm span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.alt .en small{display:block;color:var(--on-stone-3);font-size:10.5px}
+.alt .colh{position:absolute;top:-2px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.alt .bot{position:absolute;left:0;bottom:-26px;font-size:11px}
+.sq svg{width:100%;height:auto;display:block}
+.ratio{font-weight:300;font-size:clamp(40px,5vw,72px);letter-spacing:-.03em;line-height:.9;margin:22px 0 6px}
+@media (max-width:860px){.spread{grid-template-columns:1fr}.alt{height:640px}.alt .en{width:58%}.alt .en.e{left:42%!important}.alt .en.i{left:42%!important}}
+
+/* ── 04 matriz de la noche ──────────────────── */
+.mx-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px}
+.mx{display:grid;grid-template-columns:150px repeat(11,minmax(48px,1fr));min-width:760px;position:relative}
+.mx .hd{height:150px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:10px}
+.mx .hd span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;line-height:1.15;max-height:140px;white-space:normal}
+.mx .hd span b{font-family:var(--mono);font-weight:500;font-size:10.5px;display:block}
+.mx .th{display:flex;justify-content:center;padding:4px 0}
+.mx .th div{width:46px;height:46px;border:1px solid var(--ink);display:grid;place-items:center;background:var(--plane);position:relative}
+.mx .th div::after{content:"";position:absolute;right:-1px;top:-1px;border-left:9px solid transparent;border-top:9px solid var(--paper)}
+.mx .th svg{width:26px;height:26px}
+.mx .tm{text-align:center;font-family:var(--mono);font-size:10.5px;padding:6px 0 14px}
+.mx .tm u{text-decoration-thickness:1px;text-underline-offset:3px;font-weight:500}
+.mx .rl{font-size:12px;line-height:1.15;display:flex;align-items:center;padding-right:10px;height:38px}
+.mx .rl span{border-bottom:1px solid var(--ink);padding-bottom:1px}
+.mx .cl{position:relative;height:38px;cursor:pointer}
+.mx .cl::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--ink-3)}
+.mx .cl::after{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--ink-3)}
+.mx .cl.r0::after{top:50%}
+.mx .cl i{position:absolute;left:50%;top:50%;width:9px;height:9px;border-radius:50%;background:var(--ink);transform:translate(-50%,-50%);z-index:1}
+.mx .cl i.e{background:var(--iron)}
+.mx .cl i.s{width:30px;height:30px;background:var(--sig);filter:blur(2px);opacity:.9;z-index:0}
+.mx .cl i.s+i{z-index:2}
+.mx .hc{background:rgba(212,224,48,.16)}
+.mx .hd.hc span,.mx .tm.hc{font-weight:600}
+.dur{position:relative;height:56px;margin:26px 0 6px 150px;min-width:610px;border-bottom:1px solid var(--ink)}
+.dur div{position:absolute;bottom:0;height:16px;background:var(--ink-2)}
+.dur div.e{background:var(--iron)}
+.dur div.z{width:2px!important;height:24px;background:var(--ink-3)}
+.dur div span{position:absolute;bottom:20px;left:0;font-family:var(--mono);font-size:9.5px;white-space:nowrap}
+.dur div.z span{bottom:26px}
+.durax{position:relative;height:20px;margin-left:150px;min-width:610px;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.durax span{position:absolute;top:4px;transform:translateX(-50%)}
+.mxinfo{display:grid;grid-template-columns:150px 1fr;margin-top:26px;min-height:74px}
+.mxinfo .k{font-family:var(--mono);font-size:44px;font-weight:300;line-height:1}
+.mxinfo h5{margin:0 0 4px;font-size:17px;font-weight:500}
+.mxinfo p{font-family:var(--type);font-size:13px;margin:0;color:var(--ink-2)}
+.pre3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:0 0 44px}
+.pre3 time{font-family:var(--mono);font-size:26px;font-weight:300;display:block;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.pre3 span{font-family:var(--type);font-size:13px;color:var(--ink-2)}
+@media (max-width:760px){.pre3{grid-template-columns:1fr;gap:18px}.mxinfo{grid-template-columns:60px 1fr}.mxinfo .k{font-size:30px}}
+
+/* ── 05 registro visual ─────────────────────── */
+.film{display:flex;gap:0;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:40px 28px 40px;cursor:grab;scrollbar-width:none}
+.film::-webkit-scrollbar{display:none}
+.film.drag{cursor:grabbing;scroll-snap-type:none}
+.fc{flex:none;scroll-snap-align:center;position:relative;margin-right:18px}
+.fc .bx{border:1px solid #e7e6e1;padding:30px 12px 12px;position:relative;background:rgba(13,13,12,.6)}
+.fc .bx>.cap{position:absolute;top:9px;left:12px;color:#e7e6e1}
+.fc figure{margin:0}
+.fc .cpt{font-family:var(--type);font-size:12px;line-height:1.35;color:#b5b4ad;margin-top:10px;max-width:34ch}
+.fc .cpt b{color:#fff;font-weight:700}
+.filmnav{display:flex;justify-content:space-between;align-items:center;padding:0 28px;color:var(--on-black-3)}
+.filmnav button{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--on-black);border:1px solid #444;padding:8px 14px}
+.filmnav button:hover{border-color:var(--sig);color:var(--sig)}
+.scr{background:#f2f1ec;color:#141413;font-family:var(--mono);font-size:10px;line-height:1.45;overflow:hidden;position:relative}
+.scr .tb{display:flex;gap:5px;align-items:center;padding:6px 8px;border-bottom:1px solid #cfcec8;background:#e2e1db;font-size:9px;color:#5a5a55}
+.scr .tb i{width:7px;height:7px;border-radius:50%;background:#b9b8b2;display:inline-block}
+.scr .bd{padding:10px 12px}
+.scr.dark{background:#111110;color:#cfcec6}
+.scr.dark .tb{background:#1d1d1b;border-color:#2a2a27;color:#8a8982}
+.scr .ok{color:#6f7d00}
+.scr.dark .ok{color:var(--sig)}
+.scr .btn{display:inline-block;margin-top:10px;background:#141413;color:#f2f1ec;padding:5px 10px;font-size:10px}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:64px;height:64px;border-radius:50%;border:1px solid #fff;display:grid;place-items:center;color:#fff;font-size:18px;mix-blend-mode:difference}
+
+/* ── 06 huella / burbujas ───────────────────── */
+.lab6{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr);gap:44px;align-items:start}
+.lab6 input{width:100%;font-family:var(--grot);font-weight:300;font-size:clamp(22px,2.6vw,34px);letter-spacing:-.01em;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);padding:6px 0;outline:none}
+.lab6 input:focus{border-color:var(--iron)}
+#bub{width:100%;height:auto;display:block;margin-top:20px}
+#bub text{font-family:var(--mono)}
+.bubm{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-top:6px}
+.bubm b{color:var(--ink);font-weight:500}
+#drop{border:1px dashed var(--ink);padding:30px 18px;text-align:center;cursor:pointer;transition:background .3s;margin-top:18px}
+#drop:hover,#drop.over{background:rgba(212,224,48,.22)}
+#drop b{display:block;font-weight:500;font-size:16px}
+#drop span{font-family:var(--type);font-size:12px;color:var(--ink-3)}
+#dres{margin-top:14px;min-height:60px;font-size:13px}
+#dres .hx{font-family:var(--mono);font-size:10.5px;word-break:break-all;color:var(--ink-3)}
+#dres .ok{font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.04em}
+#dres .ok::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sig);margin-right:8px;box-shadow:0 0 10px var(--sig)}
+@media (max-width:860px){.lab6{grid-template-columns:1fr;gap:28px}}
+
+/* ── 07 cláusula ────────────────────────────── */
+.cls{display:grid;grid-template-columns:minmax(0,1.2fr) 70px minmax(0,1fr);align-items:center;gap:10px;padding:34px 0;border-top:1px solid var(--ink)}
+.cls .paren{font-size:12px;max-width:none;padding:0 34px}
+.cls .paren::before,.cls .paren::after{font-size:7.5em;top:-.18em}
+.cls .paren mark{background:var(--sig);color:#121211;padding:0 2px}
+.cls .k{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:12px;padding-left:34px}
+.cls .ans h4{margin:0 0 6px;font-weight:500;font-size:22px;letter-spacing:-.01em}
+.cls .ans p{font-family:var(--type);font-size:13px;margin:0}
+.cls .arrow{font-size:52px;text-align:center}
+@media (max-width:860px){.cls{grid-template-columns:1fr}.cls .arrow{transform:rotate(90deg);font-size:38px}}
+
+/* ── 08 hélice ──────────────────────────────── */
+.hx-wrap{position:relative}
+#helix{width:100%;height:auto;display:block;max-width:1000px;margin:0 auto;overflow:visible}
+#helix text{font-family:var(--grot)}
+.htitle{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;z-index:2}
+.htitle span{background:var(--paper);padding:2px 10px;font-weight:500;font-size:clamp(18px,2.2vw,30px);line-height:1.2;letter-spacing:-.01em}
+.htitle span.g{color:var(--ink-3)}
+.htitle small{background:var(--paper);padding:2px 10px;font-family:var(--mono);font-size:11px}
+#hread{position:absolute;pointer-events:none;background:var(--black);color:#fff;font-family:var(--mono);font-size:11px;padding:4px 8px;transform:translate(-50%,-140%);opacity:0;transition:opacity .2s;white-space:nowrap;z-index:3}
+.hkeys{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:12px;margin-top:18px}
+.hkeys i{display:inline-block;width:22px;height:5px;margin-right:8px;vertical-align:2px}
+@media (max-width:760px){.htitle{position:relative;margin-bottom:16px}}
+
+/* ── 09 verificar ───────────────────────────── */
+.cols4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;border-top:1px solid var(--ink);padding-top:22px}
+.cols4 h4{font-weight:500;font-size:18px;text-transform:uppercase;letter-spacing:.01em;margin:0 0 16px}
+.cols4 .f{font-family:var(--type);font-size:13px;line-height:1.4}
+.cols4 .f b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.cols4 .f i{font-style:normal;color:var(--ink-3);display:block;margin-top:8px}
+.cols4 code{font-family:var(--mono);font-size:11px;background:var(--paper-2);padding:0 4px;word-break:break-all}
+.inst{margin-top:50px;border:1px solid var(--ink);display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr))}
+.inst>div{padding:14px 16px;border-left:1px solid var(--ink)}
+.inst>div:first-child{border-left:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.inst .ld{width:8px;height:8px;border-radius:50%;background:var(--ink-3);display:inline-block;margin-right:8px}
+.inst .ld.on{background:var(--sig);box-shadow:0 0 8px var(--sig);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.inst dt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink-3)}
+.inst dd{margin:8px 0 0;font-family:var(--mono);font-size:13px;word-break:break-all}
+.inst dd small{display:block;font-size:10px;color:var(--ink-3);margin-top:2px}
+.inst button{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border:1px solid var(--ink);padding:7px 10px;align-self:flex-start}
+.inst button:hover{background:var(--sig);color:#121211;border-color:var(--sig)}
+@media (max-width:960px){.cols4{grid-template-columns:1fr 1fr}.inst{grid-template-columns:1fr 1fr}.inst>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--ink)}.inst>div:nth-child(2n){border-left:0}.inst>div:nth-child(n+4){border-top:1px solid var(--ink)}}
+@media (max-width:560px){.cols4{grid-template-columns:1fr}}
+
+/* ── 10 ficha ───────────────────────────────── */
+.ficha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+.dl{margin:0}
+.dl>div{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;padding:8px 0;align-items:baseline}
+.dl dt{font-weight:500;font-size:13px;display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.dl dt::after{content:"";flex:1;border-bottom:1px dotted var(--on-stone-2);min-width:20px;transform:translateY(-3px)}
+.dl dd{margin:0;font-family:var(--mono);font-size:12px;word-break:break-all;grid-column:1/-1;padding-left:18px;color:var(--on-stone)}
+.dl dd small{display:block;color:var(--on-stone-3);font-size:10.5px}
+.dl dd .cp{font-family:var(--grot);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border-bottom:1px solid currentColor;margin-left:8px;color:var(--on-stone-2)}
+.dl dd a{color:var(--on-stone)}
+.gas{margin-top:8px}
+.gas .g{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin-bottom:14px;font-size:12px}
+.gas .g .tr{grid-column:1/-1;height:12px;border-left:1px solid var(--on-stone);position:relative}
+.gas .g .tr i{position:absolute;left:0;top:2px;bottom:2px;background:var(--on-stone);width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+.gas .g.m .tr i{background:var(--sig)}
+.gas.in .g .tr i{width:var(--w)}
+.gas .g span:nth-child(2){font-family:var(--mono)}
+.glos{display:grid;grid-template-columns:1fr 1fr;gap:18px 26px;margin-top:34px}
+.glos div{font-family:var(--type);font-size:12.5px;line-height:1.4;color:var(--on-stone-2)}
+.glos b{display:block;font-family:var(--grot);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--on-stone)}
+@media (max-width:860px){.ficha{grid-template-columns:1fr}}
+
+footer.col{background:var(--black);color:var(--on-black);padding:90px 28px 110px}
+footer.col .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+footer.col h3{font-weight:300;font-size:clamp(26px,3.6vw,52px);line-height:1;letter-spacing:-.03em;margin:0;max-width:20ch}
+footer.col p{font-family:var(--type);font-size:12px;color:var(--on-black-3);margin:0;text-align:right}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}.sp .w span{transform:none}#helix .dr{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="grain"></div>
+<div id="bar"></div>
+<div id="segs"></div>
+<div id="cur" aria-hidden="true"><b></b><i></i></div>
+<div id="grid" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+
+<div class="run top">
+  <div class="cap b">Hyper Geology<br>Registro de<br>Custodias</div>
+  <div class="cap c">Vol. 01<br>01/10/26</div>
+  <div class="r"><button id="openaud" class="cap" style="color:var(--red)">▣ <span class="w">Simulado </span><span id="simn">0</span></button><button id="theme" class="cap" aria-label="Cambiar tema">◐ Tema</button><button id="openidx" class="cap">Índice ↗</button></div>
+</div>
+<div class="run bot">
+  <div class="cap b">Página<br>(<span id="pg">00</span>/10)</div>
+  <div class="cap c" id="ptitle">Portada</div>
+  <div class="r"><button id="openhelp" class="cap">? Teclas</button><span class="cap b">F&amp;G × FG2105</span></div>
+</div>
+
+<div id="idx" aria-hidden="true">
+  <button class="x" id="closeidx">Cerrar ✕</button>
+  <ol id="idxl"></ol>
+</div>
+
+<aside id="audit" aria-hidden="true">
+  <button class="x" id="closeaud">Cerrar ✕</button>
+  <h3>Datos simulados</h3>
+  <p class="sub"><b id="audn">0</b> ítems recuadrados en rojo, para reparar en la v0.5. Lo que no está marcado sale de <code>MINT_LOG.md</code> y de la cadena. Tocá un ítem para ir a verlo.</p>
+  <label><input type="checkbox" id="audbox" checked><span class="cap">Mostrar los recuadros en la página</span></label>
+  <ol id="audl"></ol>
+  <div class="leg">v0.5: todo el material es real. Fotos de Bonetto y grabaciones de pantalla del 1·10; en la hélice, la carta a LACMA de 2018, el certificado de la Custodia Fundacional y la silueta del meteorito.</div>
+</aside>
+<div id="help" aria-hidden="true"><b>← →</b><span>sección anterior / siguiente</span><b>I</b><span>índice</span><b>T</b><span>tema claro / oscuro</span><b>A</b><span>datos simulados</span><b>G</b><span>grilla de 12 columnas</span><b>?</b><span>esta ayuda</span><b>Esc</b><span>cerrar</span></div>
+
+<!-- ═══ 00 PORTADA ═══ -->
+<section class="hero" id="s0" data-title="Portada" data-n="00">
+  <div class="ph">
+    <svg class="rock" preserveAspectRatio="xMidYMid slice" viewBox="0 0 900 1000" aria-hidden="true">
+      <filter id="rockf" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="6" seed="21" result="t"/>
+        <feDiffuseLighting in="t" lighting-color="#fff" surfaceScale="4.2" diffuseConstant="1.05"><feDistantLight azimuth="230" elevation="34"/></feDiffuseLighting>
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncR type="gamma" exponent="1.7" amplitude="1.05"/><feFuncG type="gamma" exponent="1.7" amplitude="1.05"/><feFuncB type="gamma" exponent="1.7" amplitude="1.05"/></feComponentTransfer>
+      </filter>
+      <rect width="900" height="1000" filter="url(#rockf)"/>
+    </svg>
+    <div class="paren">El mismo día en que se firmó el comodato con la Fundación Klemm, el documento firmado quedó registrado en dos capas: un archivo en IPFS y un certificado en Ethereum.</div>
+    <span class="arrow">→</span>
+    <div class="code">00</div>
+    <div class="lab">Fig. 00 · textura</div>
+  </div>
+  <div class="tx">
+    <div class="meta cap"><span>Informe<b>v0.5</b></span><span>Fecha<b>1·10·2026</b></span><span>Lugar<b>Buenos Aires</b></span></div>
+    <h1>Qué se hizo en blockchain el <em>1 de octubre</em></h1>
+    <p style="max-width:44ch">El PDF del comodato se publicó en IPFS. En Ethereum se desplegó un contrato propio de la obra, el <i>Registro de Custodias</i> (FG2105), y se emitió su primer token, el #0, que apunta a ese PDF.</p>
+    <ol class="toc" id="toc"></ol>
+    <div class="seal"><span class="cap">sha256 · obra.pdf</span><span class="hx">ecf5344f02f9ede779d02b3802c33a1f 6a04258550a668ee185c6923c1d31782</span></div>
+  </div>
+</section>
+<div class="tick" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<!-- ═══ 01 RESPUESTA ═══ -->
+<section class="sec" id="s1" data-title="La respuesta corta" data-n="01">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">01.A</div><h2>Tres actos, en este orden</h2><div class="mt cap">Fig. 01<br>Papel · IPFS · Ethereum</div></header>
+    <div class="casc" data-r id="casc"></div>
+    <p class="lede1" data-r>Tres pasos en siete minutos, cada uno apoyado en el anterior. Primero el documento se vuelve un archivo público que no se puede alterar sin que se note. Después se crea un libro de registro propio de la obra en Ethereum. Por último se escribe en ese libro la primera entrada, que señala al documento.</p>
+    <div class="facts" data-r>
+      <div><h4><span class="an">1</span>Papel → IPFS<small>20:55 → 20:58</small></h4>
+        <div class="f"><b>Qué es IPFS:</b>Un archivo público donde cada documento se encuentra por su huella y no por su ubicación. Si cambia una coma del PDF, cambia la dirección. La dirección misma garantiza que es ese documento y no otro.</div>
+        <div class="f"><b>Qué se subió:</b>Una carpeta con el escaneo completo del comodato firmado y su primera página como imagen. Al lado, una ficha corta con el nombre, la descripción, la dirección del PDF y su huella.<br><i>(obra.pdf · 13 páginas · 9.038.926 bytes · metadata.json · 937 bytes)</i></div>
+        <div class="f"><b>Dónde quedó:</b>Fijado en Pinata y comprobado byte a byte en seis puertas de acceso distintas.<br><i>(gateways 6/6)</i></div>
+        <div class="lk"><a href="https://gateway.pinata.cloud/ipfs/bafybeigjk3joeonc4lxoarj73kw2lqbucyo5hz74ob5vhnpzebmlevquqy/obra.pdf" target="_blank" rel="noopener">El PDF en IPFS</a><a href="https://gateway.pinata.cloud/ipfs/bafkreiamj2aryi2bcsnoksiqev64srl2fvvxvmsgvzabfozg7q36natkwy" target="_blank" rel="noopener">La ficha (metadata)</a></div></div>
+      <div><h4><span class="an">2</span>El contrato<small>21:00:11</small></h4>
+        <div class="f"><b>Qué es:</b>Un programa publicado en Ethereum que funciona como un libro de registro de la obra. Se llama «Un meteorito para la Sociedad Científica Argentina del año 2105 — Registro de Custodias» y su sigla es FG2105.<br><i>(estándar ERC-721, el de los NFT · bloque 26.100.914)</i></div>
+        <div class="f"><b>Qué puede hacer:</b>Emitir certificados nuevos, numerados, y pasarlos de un titular a otro. Solo su dueño puede emitir.</div>
+        <div class="f"><b>Qué no puede hacer:</b>Cambiar a dónde apunta un certificado ya emitido, ni borrarlo. Su código está publicado y verificado: cualquiera puede leerlo.</div>
+        <div class="f"><b>Quién lo controla hoy:</b>La wallet de Boris, en custodia transitoria, hasta que ustedes tengan su wallet nueva.<br><i>(owner · 0xF4f4…BF6d)</i></div>
+        <div class="lk"><a href="https://etherscan.io/address/0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6#code" target="_blank" rel="noopener">El contrato y su código</a><a href="https://etherscan.io/tx/0x7499098150e129eb8da77d0fc104ce7763028c7aac0e76e5b32d31a2998cce3f" target="_blank" rel="noopener">La transacción que lo creó</a></div></div>
+      <div><h4><span class="an">3</span>El token #0<small>21:01:23</small></h4>
+        <div class="f"><b>Qué es:</b>La primera entrada del libro. Tiene un número, el 0, un titular y una sola dirección escrita para siempre: la de la ficha en IPFS. La ficha lleva al PDF, y el PDF, por su huella, al papel firmado.<br><i>(bloque 26.100.920 · «Comodato Klemm Firmado OCT1 2026»)</i></div>
+        <div class="f"><b>Token, NFT, wallet:</b>Token y NFT nombran lo mismo: un certificado único, que no se puede cambiar por otro igual. La wallet es una cuenta: una dirección pública, como un CBU, y una clave privada que permite firmar. El token no viaja a la wallet; vive en el contrato, y el contrato anota qué wallet es su titular.</div>
+        <div class="f"><b>Quién es el titular hoy:</b>La misma wallet de Boris. Queda pendiente pasar el token y el control del contrato a la wallet de ustedes: son dos firmas.<br><i>(ownerOf(0) · 0xF4f4…BF6d)</i></div>
+        <div class="f"><b>Sin plataformas:</b>Nada se vendió ni se listó. OpenSea solo sirve para verlo; el contrato es de la obra.</div>
+        <div class="lk"><a href="https://etherscan.io/nft/0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6/0" target="_blank" rel="noopener">El token #0</a><a href="https://etherscan.io/tx/0x21a6a4e45614e1fcc512616f8dd09eac228028462782adc47c2f6eeb7af3bcce" target="_blank" rel="noopener">La transacción que lo emitió</a><a href="https://opensea.io/assets/ethereum/0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6/0" target="_blank" rel="noopener">Verlo en un visor público</a></div></div>
+    </div>
+    <ol class="route" data-r aria-label="La cadena completa">
+      <li><b>Contrato FG2105</b><span>el libro, en Ethereum</span></li><li><b>Token #0</b><span>la entrada · su titular es una wallet</span></li><li><b>metadata.json</b><span>la ficha, en IPFS</span></li><li><b>obra.pdf</b><span>el escaneo, en IPFS</span></li><li><b>Papel firmado</b><span>el original, por su huella</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══ 02 ESTRUCTURA ═══ -->
+<section class="sec" id="s2" data-title="Cómo encaja todo" data-n="02" style="padding-bottom:40px">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">02.B</div><h2>Una cadena de punteros, del contrato al papel</h2><div class="mt cap">Fig. 02<br>Capas explotadas</div></header>
+    <div class="mgw"><p data-r>Para llegar al documento se sigue una sola cadena de enlaces, de arriba hacia abajo. Al bajar la página, las capas se separan y se recorren de a una.</p><aside class="mg" data-r>Cada número de esta figura reaparece en la ficha técnica, con su valor completo y un botón para copiarlo. <a href="#s10">→ 10.D</a></aside></div>
+  </div>
+  <div class="isoscroll" id="isoscroll">
+    <div class="isostage">
+      <svg id="iso" viewBox="0 0 780 800" role="img" aria-label="Diagrama isométrico: capa Ethereum con el contrato y el token, capa IPFS con la metadata y el PDF, capa del papel con el comodato firmado, unidos por punteros"></svg>
+      <div class="steps" id="steps">
+        <div class="st" data-s="0"><div class="cap"><span>00</span><span>Tres capas</span></div><h5>Una sola cadena</h5><p>Cada capa guarda una parte y señala a la siguiente. Ninguna sola alcanza: juntas forman el registro.</p></div>
+        <div class="st" data-s="1"><div class="cap"><span>01</span><span>Ethereum</span></div><h5>El contrato y el token #0</h5><p>Lo único escrito en la cadena: el contrato FG2105, el token #0, su titular y una dirección de 66 caracteres.</p></div>
+        <div class="st" data-s="2"><div class="cap"><span>02</span><span>IPFS</span></div><h5>La ficha y el documento</h5><p>metadata.json señala al PDF y a su portada, y guarda la huella sha256 del escaneo.</p></div>
+        <div class="st" data-s="3"><div class="cap"><span>03</span><span>Mundo</span></div><h5>El comodato en papel</h5><p>9 páginas de contrato y los Anexos A y B, firmados en Buenos Aires. El original sigue siendo el papel.</p></div>
+        <div class="st" data-s="4"><div class="cap"><span>04</span><span>Punteros</span></div><h5>tokenURI → pdf → sha256</h5><p>Del token a la ficha, de la ficha al PDF, del PDF al papel por su huella. Cada salto se puede comprobar.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="legend" data-r>
+    <div><b>1</b><span>Contrato FG2105<small>0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6</small></span></div>
+    <div><b>2</b><span>Token #0 · Comodato Klemm Firmado OCT1 2026<small>bloque 26.100.920</small></span></div>
+    <div><b>3</b><span>metadata.json<small>bafkreiamj2aryi2bcsnoksiqev64srl2fvvxvmsgvzabfozg7q36natkwy</small></span></div>
+    <div><b>4</b><span>obra.pdf<small>bafybeigjk3joeonc4lxoarj73kw2lqbucyo5hz74ob5vhnpzebmlevquqy/obra.pdf</small></span></div>
+    <div><b>5</b><span>portada.png<small>…/portada.png · imagen del token</small></span></div>
+    <div><b>6</b><span>El comodato en papel<small>firmado · Buenos Aires · 1·10·2026</small></span></div>
+  </div></div>
+</section>
+
+<!-- ═══ 03 ESCALA ═══ -->
+<section class="sec stone" id="s3" data-title="Qué guarda cada capa" data-n="03">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">03.B</div><h2>Ethereum no guarda el PDF: guarda una dirección</h2><div class="mt cap">Fig. 03<br>Estratigrafía de bytes</div></header>
+    <div class="spread" data-r>
+      <div class="lp">
+        <div class="sq"><svg viewBox="0 0 400 400" aria-label="Área proporcional al peso de cada archivo">
+          <rect x=".5" y=".5" width="399" height="399" fill="var(--paper-2)" stroke="var(--ink)"/>
+          <g stroke="var(--faint)"><path d="M100 0v400M200 0v400M300 0v400M0 100h400M0 200h400M0 300h400"/></g>
+          <rect x=".5" y="256.5" width="143" height="143" fill="var(--plane)" stroke="var(--ink-2)" stroke-dasharray="3 3"/>
+          <rect x="1" y="395" width="4" height="4" fill="var(--ink)"/>
+          <circle cx="3" cy="397" r="14" fill="var(--sig)" opacity=".85" style="filter:blur(2px)"/>
+          <rect x="1" y="395" width="4" height="4" fill="var(--ink)"/>
+          <path d="M14 386 L70 318" stroke="var(--ink)" fill="none"/><circle cx="70" cy="318" r="2" fill="var(--ink)"/>
+          <text x="74" y="314" font-size="11" font-family="IBM Plex Mono" fill="var(--ink)">metadata + dirección</text>
+          <text x="10" y="273" font-size="11" font-family="IBM Plex Mono" fill="var(--ink-2)">portada.png</text>
+          <text x="10" y="20" font-size="11" font-family="IBM Plex Mono" fill="var(--ink)">obra.pdf · 9,04 MB</text>
+        </svg></div>
+        <div class="ratio">1 : <span data-count="136953">136.953</span></div>
+        <p style="font-size:13px;color:var(--ink-2)">Los 66 caracteres que el contrato guarda para el token #0, comparados con el PDF que señalan. El área de cada cuadrado es proporcional a su peso.</p>
+        <span class="folio">03</span>
+      </div>
+      <div class="rp">
+        <div class="alt" id="alt"></div>
+        <span class="folio">04</span>
+      </div>
+    </div>
+    <div class="mgw"><p data-r style="margin-top:34px">Por eso IPFS importa tanto como Ethereum: la cadena guarda la dirección y el documento vive en IPFS. Los archivos del 1 de octubre se publicaron desde un nodo propio y quedaron fijados en Pinata, con los dos pins en estado <i>pinned</i>.</p><aside class="mg" data-r style="top:38px">La huella sha256 que une las capas se puede calcular en el navegador, con cualquier archivo. <a href="#s6">→ 06.D</a></aside></div>
+  </div>
+</section>
+
+<!-- ═══ 04 LA NOCHE ═══ -->
+<section class="sec" id="s4" data-title="La noche del 1 de octubre" data-n="04">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">04.C</div><h2>Siete minutos, once etapas, dos firmas</h2><div class="mt cap">Fig. 04<br>Matriz de la corrida</div></header>
+    <div class="pre3" data-r>
+      <div><time>1·10</time><span>Se firma el comodato en Buenos Aires. Ustedes deciden publicar el escaneo completo, tal como se firmó.</span></div>
+      <div><time>20:52</time><span>Ustedes aprueban los textos fijos: nombre, descripción, nombre del contrato y símbolo FG2105.</span></div>
+      <div><time>20:54:58</time><span>Arranca la corrida en Ethereum mainnet. Cada etapa verifica la anterior antes de seguir.</span></div>
+    </div>
+    <div class="mx-wrap" data-r data-cur="tocá una etapa">
+      <div class="mx" id="mx"></div>
+      <div class="dur" id="dur"></div>
+      <div class="durax"><span style="left:0;transform:none">20:54:58</span><span style="left:25%">20:56:39</span><span style="left:50%">20:58:20</span><span style="left:75%">21:00:00</span><span style="left:100%;transform:translateX(-100%)">21:01:41</span></div>
+    </div>
+    <div class="mxinfo" id="mxinfo" aria-live="polite"></div>
+    <div class="mgw"><aside class="mg" data-r>Las dos transacciones de esta noche, deploy y mint, están enlazadas a Etherscan en la ficha. <a href="#s10">→ 10.D</a></aside><p class="note" data-r style="margin-top:30px">Tocá una columna para ver el detalle de la etapa. En lima, las dos firmas de Boris; en óxido, lo que escribe en Ethereum. A las 21:03 se hizo una validación independiente desde otro nodo. <b>Sobre la fecha:</b> los bloques llevan hora UTC, por eso Etherscan y OpenSea muestran 2 de octubre, 00:01. En Buenos Aires era el 1 de octubre, 21:01.</p></div>
+  </div>
+</section>
+
+<!-- ═══ 05 REGISTRO VISUAL ═══ -->
+<section class="sec black" id="s5" data-title="Registro visual" data-n="05" style="padding-bottom:70px">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">05.C</div><h2>Lo que pasó en la pantalla y en la sala</h2><div class="mt cap">Fig. 05<br>Hoja de contactos</div></header>
+    <p data-r>Fotos del día, capturas de la corrida y video. <span class="type">Fotos: Bonetto. Capturas y cuadros de la grabación de pantalla de la corrida.</span></p>
+  </div>
+  <div class="film" id="film" data-cur="arrastrá"></div>
+  <div class="filmnav"><span class="mono" id="fcount">01 / 10</span><span><button id="fsheet">Hoja de contactos</button> <button id="fprev">← Anterior</button> <button id="fnext">Siguiente →</button></span></div>
+</section>
+
+<!-- ═══ 06 HUELLA ═══ -->
+<section class="sec" id="s6" data-title="La huella" data-n="06">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">06.D</div><h2>Cambia una coma y cambia todo</h2><div class="mt cap">Fig. 06<br>Matriz sha256</div></header>
+    <div class="lab6" data-r>
+      <div>
+        <span class="cap" style="color:var(--ink-3)">Escribí algo · su huella</span>
+        <input type="text" id="htxt" value="Buenos Aires, 1 de octubre de 2026." aria-label="Texto para calcular la huella" autocomplete="off" spellcheck="false">
+        <svg id="bub" viewBox="0 0 720 250" aria-label="Los 64 caracteres de la huella; en lima, los que cambiaron"></svg>
+        <div class="bubm"><span>en lima: lo que cambió respecto de «Buenos Aires, 1 de octubre de 2026» (sin el punto final)</span><span><b id="hcnt">0</b> / 64</span></div>
+      </div>
+      <div>
+        <p class="lead">El sha256 es una huella digital: 64 caracteres que se calculan a partir de cada byte de un archivo.</p>
+        <p>Si el archivo cambia aunque sea en un byte, la huella sale completamente distinta. En IPFS la dirección se arma de la misma forma, a partir del contenido. Nada de lo que hagas acá sale de tu navegador.</p>
+        <div id="drop" tabindex="0" role="button" data-cur="soltá el pdf" aria-label="Elegir un PDF para comparar su huella"><b>Soltá un PDF acá</b><span>o tocá para elegirlo · se compara con la huella registrada en el token #0</span></div>
+        <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+        <div id="dres"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 CLÁUSULA ═══ -->
+<section class="sec" id="s7" data-title="Lo que pide el comodato" data-n="07" style="padding-top:60px">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">07.A</div><h2>La Cláusula Décima, puesta en marcha</h2><div class="mt cap">Comodato CI-01<br>Cláusula 10</div></header>
+    <div class="cls" data-r>
+      <div><div class="k">10.1 · Estado actual</div><div class="paren">Los artistas registran los hechos relevantes del sistema de custodias pro tempore […] mediante <mark>certificados digitales verificados en tecnología blockchain</mark>, conforme a la práctica ya establecida para la conclusión de la Custodia Fundacional (9 de julio de 2025).</div></div>
+      <div class="arrow">→</div>
+      <div class="ans"><h4>Token #0 en FG2105</h4><p>El certificado del inicio de CI-01: el primero de un contrato hecho para recibir uno por cada custodia.</p></div>
+    </div>
+    <div class="cls" data-r>
+      <div><div class="k">10.3 · Archivo del proyecto e IPFS</div><div class="paren">Los artistas iniciarán de manera inmediata la conformación de un <mark>archivo del proyecto mediante tecnología IPFS</mark> (InterPlanetary File System), publicando una selección inicial de la documentación existente vinculada a la Obra.</div></div>
+      <div class="arrow">→</div>
+      <div class="ans"><h4>Primer objeto del archivo IPFS</h4><p>El comodato firmado, publicado desde un nodo propio y fijado en Pinata el mismo día de la firma.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 87 AÑOS ═══ -->
+<section class="sec check" id="s8" data-title="El registro a escala de la obra" data-n="08">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code" style="background:var(--paper);padding:0 8px 6px;justify-self:start">08.C</div><h2 style="background:var(--paper);padding:2px 8px;justify-self:start">Un punto en 87 años</h2><div class="mt cap" style="background:var(--paper);padding:4px 8px">Fig. 08<br>Hélice 2018 → 2105</div></header>
+    <div class="hx-wrap" data-r>
+      <div class="htitle"><span>Un meteorito para la</span><span>Sociedad Científica Argentina</span><span>del año 2105</span><span class="g">Registro de Custodias</span><small>una vuelta = una década · cada marca, un año</small></div>
+      <svg id="helix" viewBox="0 0 1000 1290" role="img" aria-label="Hélice del tiempo de la obra, de 2018 a 2105, con la Custodia Fundacional, CI-01 y el token #0 marcados"></svg>
+      <div id="hread"></div>
+    </div>
+    <div class="hkeys" style="background:var(--paper);padding:10px 12px;display:inline-flex" data-r>
+      <span><i style="background:var(--ink)"></i>Custodia Fundacional · 25·5·2018 → 9·7·2025</span>
+      <span><i style="background:var(--sig);height:7px"></i>CI-01 · Fundación Klemm · 9·7·2025 → 25·5·2032</span>
+      <span><i style="background:var(--sig);opacity:.55;height:2px"></i>custodias siguientes · Escala Pro Tempore</span>
+      <span><i style="background:var(--iron);height:1px"></i>el mismo contrato atraviesa todo el período</span>
+    </div>
+    <div class="hnote" data-r>
+      <p><b>El primer certificado es de 2025.</b> El cierre de la Custodia Fundacional, el 9·7·2025, se emitió como NFT: «[2018] Custodia Fundacional [2025]», en la colección F&amp;G_2105_SCA, creada con Rarible durante el acto de cierre. Es el antecedente que cita la Cláusula Décima del comodato. El 30·11·2026 pasó, con el control de su colección, a la misma wallet que el token #0, y las dos colecciones quedaron juntas.</p>
+      <p class="lk2"><a href="https://etherscan.io/nft/0x889836c131d061368FAB2Da7115bA1944Ec5139D/94796921461686086826220693392254722823713731407516714556151759053042007146497" target="_blank" rel="noopener">El certificado 2025</a><a href="https://etherscan.io/tx/0xbec31b8bbd7ce5362082751b633cc5cdf8dcee2b022a35cf90a513a4aa4eea2b" target="_blank" rel="noopener">Su minteo, 9·7·2025</a><a href="https://etherscan.io/tx/0x490715ba11f817b379f788005d7d3495a856caa466a1851cfff9468f135cb1a3" target="_blank" rel="noopener">Su traspaso, 30·11·2026</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 09 VERIFICAR ═══ -->
+<section class="sec" id="s9" data-title="Cómo verificarlo" data-n="09">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">09.D</div><h2>Hoy o en 2105, sin depender de nosotros</h2><div class="mt cap">Protocolo<br>4 pasos</div></header>
+    <div class="cols4" data-r>
+      <div><h4>Cadena</h4><div class="f"><b>Paso 1:</b>Abrir el contrato <code>0x55425D4E…f9ada6</code> en cualquier explorador de Ethereum y consultar <code>tokenURI(0)</code>.<i>(devuelve ipfs://bafkreiamj2…natkwy)</i></div></div>
+      <div><h4>Archivo</h4><div class="f"><b>Paso 2:</b>Pedir ese CID a cualquier nodo o gateway de IPFS. Como el CID se calcula del contenido, llega el archivo que se registró.<i>(Pinata, Filebase o un nodo propio)</i></div></div>
+      <div><h4>Huella</h4><div class="f"><b>Paso 3:</b>Bajar el PDF que señala la metadata, calcular su sha256 y compararlo con el campo «sha256».<i>(en 06.D o con: shasum -a 256 obra.pdf)</i></div></div>
+      <div><h4>Papel</h4><div class="f"><b>Paso 4:</b>Cotejar el escaneo con el original firmado que guardan ustedes y la Fundación Klemm.<i>(cláusula 10.4)</i></div></div>
+    </div>
+    <div class="inst" data-r>
+      <div><span class="cap"><span class="ld" id="ld"></span><span id="lst">Paso 1, desde esta página</span></span><button id="lrf">Consultar ahora</button></div>
+      <div><dt>symbol()</dt><dd id="lv-s">FG2105<small>leído del contrato</small></dd></div>
+      <div><dt>tokenURI(0)</dt><dd id="lv-u">ipfs://bafkreiamj2…natkwy<small>coincide con la ficha</small></dd></div>
+      <div><dt>Token #0</dt><dd id="lv-n">existe<small>emitido 1·10·2026</small></dd></div>
+      <div><dt>Último bloque</dt><dd id="lv-b">26.509.523<small>verificado 27·11·2026</small></dd></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10 FICHA ═══ -->
+<section class="sec stone" id="s10" data-title="Ficha técnica" data-n="10">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">10.D</div><h2>Para el archivo</h2><div class="mt cap">Ficha<br>técnica</div></header>
+    <div class="ficha">
+      <dl class="dl" data-r>
+        <div><dt>Contrato</dt><dd>0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6<button class="cp" data-c="0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6">copiar</button><small>«Un meteorito para la Sociedad Científica Argentina del año 2105 — Registro de Custodias» · FG2105 · ERC-721</small></dd></div>
+        <div><dt>Red</dt><dd>Ethereum mainnet · chain 1</dd></div>
+        <div><dt>Token #0</dt><dd>«Comodato Klemm Firmado OCT1 2026»<small>bloque 26.100.920 · 2026-10-01 21:01:23 Bs. As. · 2026-10-02 00:01:23 UTC</small></dd></div>
+        <div><dt>tokenURI</dt><dd>ipfs://bafkreiamj2aryi2bcsnoksiqev64srl2fvvxvmsgvzabfozg7q36natkwy<button class="cp" data-c="ipfs://bafkreiamj2aryi2bcsnoksiqev64srl2fvvxvmsgvzabfozg7q36natkwy">copiar</button></dd></div>
+        <div><dt>CID carpeta</dt><dd>bafybeigjk3joeonc4lxoarj73kw2lqbucyo5hz74ob5vhnpzebmlevquqy<button class="cp" data-c="bafybeigjk3joeonc4lxoarj73kw2lqbucyo5hz74ob5vhnpzebmlevquqy">copiar</button><small>/obra.pdf · /portada.png</small></dd></div>
+        <div><dt>sha256 obra.pdf</dt><dd>ecf5344f02f9ede779d02b3802c33a1f6a04258550a668ee185c6923c1d31782<button class="cp" data-c="ecf5344f02f9ede779d02b3802c33a1f6a04258550a668ee185c6923c1d31782">copiar</button><small>9.038.926 bytes · 13 págs. A4</small></dd></div>
+        <div><dt>Transacciones</dt><dd><a href="https://etherscan.io/tx/0x7499098150e129eb8da77d0fc104ce7763028c7aac0e76e5b32d31a2998cce3f" target="_blank" rel="noopener">deploy ↗</a> · <a href="https://etherscan.io/tx/0x21a6a4e45614e1fcc512616f8dd09eac228028462782adc47c2f6eeb7af3bcce" target="_blank" rel="noopener">mint ↗</a> · <a href="https://etherscan.io/nft/0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6/0" target="_blank" rel="noopener">token ↗</a> · <a href="https://opensea.io/assets/ethereum/0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6/0" target="_blank" rel="noopener">visor ↗</a> · <a href="https://gateway.pinata.cloud/ipfs/bafybeigjk3joeonc4lxoarj73kw2lqbucyo5hz74ob5vhnpzebmlevquqy/obra.pdf" target="_blank" rel="noopener">PDF ↗</a></dd></div>
+        <div><dt>Compilación</dt><dd>Solidity 0.8.37 · OpenZeppelin 5.6.1 · optimizador 200 · código verificado</dd></div>
+        <div><dt>Antecedente · 2025</dt><dd>«[2018] Custodia Fundacional [2025]» · colección F&amp;G_2105_SCA (Rarible, ERC-721)<button class="cp" data-c="0x889836c131d061368FAB2Da7115bA1944Ec5139D">copiar</button><small>0x889836c131d061368FAB2Da7115bA1944Ec5139D · minteado el 9·7·2025, 18:25 Bs. As. · desde el 30·11·2026, en la misma wallet que el token #0</small></dd></div>
+      </dl>
+      <div data-r>
+        <span class="cap">Gas</span>
+        <div class="gas" id="gas" data-r style="margin-top:14px">
+          <div class="g"><span>Deploy del contrato</span><span data-count="1311837">1.311.837</span><span class="tr"><i style="--w:100%"></i></span></div>
+          <div class="g m"><span>Mint del token #0</span><span data-count="185441">185.441</span><span class="tr"><i style="--w:14.14%"></i></span></div>
+        </div>
+        <p class="type" style="font-size:12.5px">En total, unos 0,0031 ETH (MetaMask pagó ~2,1 gwei). El deploy se paga una vez; cada certificado siguiente cuesta como un mint, más o menos la séptima parte.</p>
+        <div class="glos">
+          <div><b>Blockchain</b>Registro público que nadie puede editar hacia atrás. Cada bloque tiene fecha y número.</div>
+          <div><b>Contrato</b>Programa publicado en Ethereum. El de FG2105 emite certificados y no permite modificarlos.</div>
+          <div><b>Token</b>Cada certificado emitido, con un número (#0, #1…) y un titular.</div>
+          <div><b>IPFS · CID</b>Red de archivos donde la dirección se calcula a partir del contenido.</div>
+          <div><b>Pin</b>El compromiso de un nodo de conservar un archivo.</div>
+          <div><b>Gas</b>Lo que se paga a la red por escribir en ella.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="col"><div class="in"><h3>Un meteorito para la Sociedad Científica Argentina del año 2105</h3><p>Faivovich &amp; Goldberg · 2018 → 2105<br>Registro de Custodias · FG2105<br>Informe v0.5 · noviembre 2026</p></div></footer>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement, $=function(s){return document.querySelector(s)}, $$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PORTADA='https://gateway.pinata.cloud/ipfs/bafybeigjk3joeonc4lxoarj73kw2lqbucyo5hz74ob5vhnpzebmlevquqy/portada.png';
+
+/* theme */
+try{var t=localStorage.getItem('fg-reg-theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
+$('#theme').onclick=function(){var d=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+  var n=d?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('fg-reg-theme',n)}catch(e){};};
+
+/* índice + página */
+var secs=$$('[data-n]');
+var toc=$('#toc'), idxl=$('#idxl');
+secs.forEach(function(s){if(s.dataset.n==='00')return;
+  toc.insertAdjacentHTML('beforeend','<li><a href="#'+s.id+'"><span>'+s.dataset.n+'</span>'+s.dataset.title+'</a></li>');
+  idxl.insertAdjacentHTML('beforeend','<li><a href="#'+s.id+'" data-n="'+s.dataset.n+'"><span>'+s.dataset.n+'</span>'+s.dataset.title+'</a></li>');});
+function idx(on){$('#idx').classList.toggle('on',on);$('#idx').setAttribute('aria-hidden',!on)}
+$('#openidx').onclick=function(){idx(true)};$('#closeidx').onclick=function(){idx(false)};
+$$('#idxl a').forEach(function(a){a.addEventListener('click',function(){idx(false)})});
+var aud=$('#audit');function audOn(on){if(on===undefined)on=!aud.classList.contains('on');aud.classList.toggle('on',on);aud.setAttribute('aria-hidden',!on)}
+$('#openaud').onclick=function(){audOn()};$('#closeaud').onclick=function(){audOn(false)};
+$('#audbox').onchange=function(){root.setAttribute('data-audit',this.checked?'on':'off')};
+var hlp=$('#help');function helpOn(on){if(on===undefined)on=!hlp.classList.contains('on');hlp.classList.toggle('on',on);hlp.setAttribute('aria-hidden',!on)}
+$('#openhelp').onclick=function(){helpOn()};
+function curSec(){var c=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)c=i});return c}
+function goSec(d){var i=Math.max(0,Math.min(secs.length-1,curSec()+d));secs[i].scrollIntoView({behavior:reduce?'auto':'smooth'})}
+addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&t.matches&&t.matches('input,textarea,[contenteditable]'))return;var k=e.key;
+  if(k==='Escape'){idx(false);audOn(false);helpOn(false);$('#grid').classList.remove('on');return}
+  if(k==='ArrowRight'||k==='j'){e.preventDefault();goSec(1)}else if(k==='ArrowLeft'||k==='k'){e.preventDefault();goSec(-1)}
+  else if(k==='i'||k==='I')idx(!$('#idx').classList.contains('on'));else if(k==='t'||k==='T')$('#theme').click();else if(k==='a'||k==='A')audOn();else if(k==='g'||k==='G')$('#grid').classList.toggle('on');else if(k==='?')helpOn()});
+var pg=$('#pg'), pt=$('#ptitle'), bar=$('#bar');
+function onScroll(){
+  var h=root.scrollHeight-innerHeight; bar.style.width=(h>0?scrollY/h*100:0)+'%';
+  var cur=secs[0]; secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.4)cur=s});
+  var rt=$('.run.top'),rb=$('.run.bot');
+  function tone(el,y){var s=null;secs.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<=y&&r.bottom>y)s=x});
+    el.classList.toggle('blend',!!s&&s.id==='s0');el.classList.toggle('inv',!!s&&s.classList.contains('black'));el.classList.toggle('stone',!!s&&s.classList.contains('stone'))}
+  tone(rt,24);tone(rb,innerHeight-24);
+  if(pg.textContent!==cur.dataset.n){pg.textContent=cur.dataset.n;pt.textContent=cur.dataset.title;
+    $$('#idxl a').forEach(function(a){a.classList.toggle('cur',a.dataset.n===cur.dataset.n)})}
+}
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+$$('[data-r]').forEach(function(el){io.observe(el)});
+
+/* ── 01 cascada ── */
+function screen(kind){
+  if(kind==='term')return '<div class="scr dark" style="height:100%"><div class="tb">mint.py mainnet</div><div class="bd">MINT · mainnet · Ethereum mainnet (chain 1)<br><br>[0] controles ........ <span class="ok">ok</span> 4 s<br>[1] obra.pdf ......... <span class="ok">ok</span> 55 s<br>[2] cids ............. <span class="ok">ok</span><br>[3] pinata ........... <span class="ok">pinned</span><br>[4] gateways ......... <span class="ok">6/6</span><br>[5] Obra.sol ......... <span class="ok">6201 B</span><br>[6] FIRMA 1 · deploy …</div></div>';
+  if(kind==='firmar')return '<div class="scr" style="height:100%"><div class="tb">localhost · firmar</div><div class="bd"><b style="font-family:var(--grot);font-size:12px">FIRMA 2 · Mint</b><br>Crea el token y fija su URI para siempre.<br><br>Contrato&nbsp;&nbsp;0x5542…ada6<br>Token&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;#0<br>URI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ipfs://bafkrei…<br>Valor&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0 ETH<br><span class="btn">Firmar en la wallet</span></div></div>';
+  if(kind==='wallet')return '<div class="scr" style="height:100%"><div class="tb">wallet · confirmar</div><div class="bd" style="text-align:center"><br>Solicitud de transacción<br><b style="font-family:var(--grot);font-size:14px">Despliegue de contrato</b><br><br>Red · Ethereum<br>Tarifa estimada · <span class="sim txt" data-sim="Monto del diálogo de la wallet, estimado a mano · tomar de la captura real">0,0028 ETH</span><br><span class="btn">Confirmar</span></div></div>';
+  if(kind==='explorer')return '<div class="scr" style="height:100%"><div class="tb">explorador de bloques</div><div class="bd">Contrato<br><b>0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6</b><br><br><span class="ok">✓</span> Código fuente verificado<br>Obra · solc 0.8.37 · 200 runs<br><br>Transacciones · 2<br>Token · FG2105</div></div>';
+  if(kind==='viewer')return '<div class="scr" style="height:100%"><div class="tb">visor de NFT</div><div class="bd" style="display:grid;grid-template-columns:70px 1fr;gap:10px"><div style="background:#fff;border:1px solid #ccc;height:96px;overflow:hidden"><img src="'+PORTADA+'" alt="" style="width:100%;filter:grayscale(1)"></div><div><b style="font-family:var(--grot);font-size:12px">Comodato Klemm Firmado OCT1 2026</b><br>FG2105 · #0<br><br>Registro de Custodias</div></div></div>';
+  return '';
+}
+var SIMSCR={term:'Terminal dibujada en código · va la captura real de la corrida (originales/pantalla/)',firmar:'Página de firma dibujada en código · va la captura real de firmar.html',wallet:'Diálogo de la wallet dibujado en código · va la captura real (revisar que no muestre nada sensible)',explorer:'Explorador de bloques dibujado en código · va la captura real de Etherscan',viewer:'Visor de NFT dibujado en código · va la captura real del visor'};
+function slot(o){
+  var inner=o.video?'<video src="'+o.video+'" poster="'+(o.poster||'')+'" controls preload="none" playsinline style="width:100%;height:100%;object-fit:cover;background:#000;display:block"></video>':o.img?'<img src="'+o.img+'" alt="" loading="lazy"'+(/_2[01]-\d\d_/.test(o.img)?' class="sc"':'')+'><i class="ht"></i>':o.scr?screen(o.scr):'';
+  var sim=o.mock!==false;
+  return '<figure class="slot'+(sim?' sim':'')+'"'+(sim?' data-sim="'+(o.sim||SIMSCR[o.scr]||'Imagen de relleno')+'"':'')+' style="width:100%;height:100%">'+inner+(o.lab?'<figcaption class="lab">'+o.lab+'</figcaption>':'')+'</figure>';
+}
+(function(){
+  var c=$('#casc'); if(!c)return;
+  var W='../web/';
+  var groups=[
+    {t:'Papel',n:'01',items:[
+      {img:W+'2026-10-01_bon07360-firma.jpg',mock:false,lab:'la firma · 20:48'},
+      {img:PORTADA,mock:false,lab:'portada.png'},
+      {img:W+'2026-10-01_comodato_p13.png',mock:false,lab:'escaneo · p. 13'}]},
+    {t:'IPFS',n:'02',items:[
+      {img:W+'2026-10-01_20-55_terminal-controles.png',mock:false,lab:'terminal · 20:55'},
+      {img:W+'2026-10-01_21-01_firma2-mint-metamask.jpg',mock:false,lab:'FIRMA 2 · 21:01'}]},
+    {t:'Ethereum',n:'03',items:[
+      {img:W+'2026-10-01_21-00_firma1-deploy-enviado.jpg',mock:false,lab:'MetaMask · 21:00'},
+      {img:W+'2026-10-01_21-00_terminal-deploy-verificado.png',mock:false,lab:'verificado · 21:00'},
+      {img:W+'2026-10-01_21-02_terminal-listo.png',mock:false,lab:'listo · 21:02'}]}
+  ];
+  var html='';
+  groups.forEach(function(g){html+='<div class="fr"><span>'+g.t+'</span><i>'+g.n+'</i>';g.items.forEach(function(o){html+='<div class="im">'+slot(o)+'</div>'});html+='</div>'});
+  c.innerHTML=html;
+})();
+
+/* ── 02 isometría ── */
+var isoP=0, isoSVG=$('#iso');
+function css(v){return 'var('+v+')'}
+function renderIso(p,force){
+  var u=26,N=12,cl=function(x){return x<0?0:x>1?1:x},ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+  var g=2.4+4.8*ease(cl(p/.3)), step=p<.18?0:p<.38?1:p<.58?2:p<.78?3:4;
+  var H=800, cH=N*u+2*g*u+70, top=(H-cH)/2+60, ox=285, oy=top+2*g*u;
+  var P=function(x,y,z){return [ox+(x-y)*.866*u, oy+(x+y)*.5*u-z*u]};
+  var f=function(a){return a[0].toFixed(1)+','+a[1].toFixed(1)};
+  var poly=function(pts){return pts.map(function(q){return f(P(q[0],q[1],q[2]))}).join(' ')};
+  var C={ink:css('--ink'),ink2:css('--ink-2'),ink3:css('--ink-3'),line:css('--line'),plane:css('--plane'),paper:css('--paper'),sig:css('--sig'),iron:css('--iron'),faint:css('--faint')};
+  var o='<defs><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter><clipPath id="pcl"><rect width="3.2" height="4.5"/></clipPath></defs>';
+  // vertical corner dashes
+  [[0,N],[N,0],[N,N]].forEach(function(c){var a=P(c[0],c[1],0),b=P(c[0],c[1],2*g);o+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+C.ink3+'" stroke-dasharray="4 4"/>'});
+  function plane(z,k,label,sub,content){
+    var s='<g class="pl'+((step>0&&step<4&&step!==k)?' dim':'')+'">';
+    s+='<polygon points="'+poly([[0,0,z],[N,0,z],[N,N,z],[0,N,z]])+'" fill="'+C.plane+'" fill-opacity=".72" stroke="'+C.ink2+'"/>';
+    var gl='';for(var i=1;i<N;i++){var a=P(i,0,z),b=P(i,N,z),c=P(0,i,z),d=P(N,i,z);gl+='M'+f(a)+'L'+f(b)+'M'+f(c)+'L'+f(d)}
+    s+='<path d="'+gl+'" stroke="'+C.line+'" stroke-width=".7" fill="none"/>';
+    var r=P(N,0,z); s+='<line x1="'+(r[0]+6)+'" y1="'+r[1]+'" x2="'+(r[0]+44)+'" y2="'+r[1]+'" stroke="'+C.ink+'"/><circle cx="'+(r[0]+6)+'" cy="'+r[1]+'" r="2" fill="'+C.ink+'"/>';
+    s+='<text x="'+(r[0]+50)+'" y="'+(r[1]+4)+'" font-size="15" font-weight="500" fill="'+C.ink+'" letter-spacing=".04em">'+label+'</text>';
+    s+='<text x="'+(r[0]+50)+'" y="'+(r[1]+20)+'" font-size="10.5" fill="'+C.ink3+'" font-family="IBM Plex Mono">'+sub+'</text>';
+    return s+content+'</g>';
+  }
+  function sheet(x,y,w,d,z,fill,stroke){return '<polygon points="'+poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]])+'" fill="'+fill+'" stroke="'+(stroke||C.ink)+'" stroke-width=".8"/>'}
+  function stack(x,y,w,d,z,n,dz){var s='';for(var i=0;i<n;i++)s+=sheet(x,y,w,d,z+i*dz,'#fbfaf6',C.ink2);return s}
+  function img(x,y,w,d,z,href){var a=P(x,y,z);return '<image href="'+href+'" width="'+w+'" height="'+d+'" preserveAspectRatio="none" transform="matrix('+(.866*u)+','+(.5*u)+','+(-.866*u)+','+(.5*u)+','+a[0].toFixed(1)+','+a[1].toFixed(1)+')" style="filter:grayscale(1) contrast(1.1)"/>'}
+  function itext(x,y,z,str,size,fill,w){var a=P(x,y,z);return '<text transform="matrix(.866,.5,-.866,.5,'+a[0].toFixed(1)+','+a[1].toFixed(1)+')" font-size="'+size+'" font-weight="'+(w||500)+'" fill="'+fill+'">'+str+'</text>'}
+  function box(x,y,w,d,h,z){
+    var t=[[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]], r=[[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]], fr=[[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]];
+    return '<polygon points="'+poly(r)+'" fill="'+C.ink2+'" stroke="'+C.ink+'"/><polygon points="'+poly(fr)+'" fill="'+C.ink3+'" stroke="'+C.ink+'"/><polygon points="'+poly(t)+'" fill="'+C.paper+'" stroke="'+C.ink+'"/>';
+  }
+  function coin(cx,cy,z,r,t){var a=P(cx,cy,z),b=P(cx,cy,z+t),rx=1.2247*r*u,ry=.7071*r*u;
+    return '<ellipse cx="'+a[0]+'" cy="'+a[1]+'" rx="'+rx+'" ry="'+ry+'" fill="'+C.iron+'"/><rect x="'+(a[0]-rx)+'" y="'+b[1]+'" width="'+(2*rx)+'" height="'+(a[1]-b[1])+'" fill="'+C.iron+'"/><ellipse cx="'+b[0]+'" cy="'+b[1]+'" rx="'+rx+'" ry="'+ry+'" fill="'+C.sig+'" stroke="'+C.ink+'"/><ellipse cx="'+b[0]+'" cy="'+b[1]+'" rx="'+(rx*.62)+'" ry="'+(ry*.62)+'" fill="none" stroke="'+C.ink+'" stroke-width=".7"/><text x="'+b[0]+'" y="'+(b[1]+4)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#121211">#0</text>'}
+  function mark(pt,n,dx,dy){var x=pt[0]+(dx||0),y=pt[1]+(dy||0);return '<line x1="'+pt[0]+'" y1="'+pt[1]+'" x2="'+x+'" y2="'+y+'" stroke="'+C.ink+'" stroke-width=".8"/><circle cx="'+x+'" cy="'+y+'" r="11" fill="'+C.paper+'" stroke="'+C.ink+'"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="11.5" font-weight="600" fill="'+C.ink+'" font-family="IBM Plex Mono">'+n+'</text>'}
+  // capa papel
+  var zP=0, zI=g, zE=2*g, s0=13, dz=.07, topP=zP+(s0-1)*dz;
+  var paper=stack(4.4,3.6,3.2,4.5,zP,s0,dz)+img(4.4,3.6,3.2,4.5,topP,PORTADA)+sheet(4.4,3.6,3.2,4.5,topP,'none',C.ink)+itext(4.6,8.5,zP,'1·10·2026 · BUENOS AIRES',9,C.ink3,500)+mark(P(4.4,8.1,topP),6,-60,10);
+  var ipfs=
+    '<polygon points="'+poly([[5.4,2.4,zI],[11.4,2.4,zI],[11.4,7.6,zI],[5.4,7.6,zI]])+'" fill="none" stroke="'+C.ink+'" stroke-dasharray="5 4"/>'+itext(5.6,2.2,zI,'CARPETA · bafybeigjk3j…',9,C.ink2)+
+    stack(6,3.2,2.6,3.65,zI,4,.09)+itext(6.2,4.6,zI+.36,'obra.pdf',11,C.ink)+
+    sheet(9.1,3.4,1.8,2.55,zI+.05,'#fbfaf6')+img(9.1,3.4,1.8,2.55,zI+.06,PORTADA)+
+    sheet(1.2,6.4,2.6,3.4,zI+.04,'#fbfaf6')+itext(1.45,7.1,zI+.05,'metadata.json',10,C.ink)+
+    (function(){var s='';for(var i=0;i<6;i++){var a=P(1.5,7.6+i*.32,zI+.05),b=P(1.5+(i%3===2?1.2:2),7.6+i*.32,zI+.05);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+C.ink3+'" stroke-width="1.2"/>'}return s})()+
+    mark(P(1.2,9.8,zI),3,-30,22)+mark(P(8.6,6.85,zI),4,30,30)+mark(P(10.9,5.95,zI),5,40,8);
+  var eth=box(2,2,3.6,3.6,1.3,zE)+itext(2.5,3.4,zE+1.3,'FG2105',17,C.ink,500)+itext(2.5,4.3,zE+1.3,'REGISTRO DE CUSTODIAS',7.5,C.ink2)+coin(8.3,7.4,zE,1.15,.32)+
+    '<path d="M'+f(P(5.6,4.2,zE+.6))+' Q '+f(P(7.4,5,zE+1.6))+' '+f(P(7.6,6.6,zE+.4))+'" fill="none" stroke="'+C.ink+'" stroke-dasharray="3 3"/>'+
+    itext(6.1,4.3,zE,'contiene',9,C.ink2)+mark(P(2,5.6,zE),1,-40,-4)+mark(P(9.4,8.4,zE+.32),2,34,24);
+  o+=plane(zP,3,'MUNDO','papel · 1 documento',paper)+plane(zI,2,'IPFS','2 objetos · fijados',ipfs)+plane(zE,1,'ETHEREUM','contrato + token #0',eth);
+  // punteros
+  var pd=step===4?' ':' dim';var on=step===0||step===4;
+  function ptr(A,B,label,color,dash,lx){var k=(B[1]-A[1])*.45, mx=(A[0]+B[0])/2+(lx||0), my=(A[1]+B[1])/2;
+    return '<g class="ptr'+(on?'':' dim')+'"><path d="M'+f(A)+' C '+A[0].toFixed(1)+','+(A[1]+k).toFixed(1)+' '+B[0].toFixed(1)+','+(B[1]-k).toFixed(1)+' '+f(B)+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-dasharray="'+dash+'" class="'+(reduce?'':'flow')+'"/><circle cx="'+B[0]+'" cy="'+B[1]+'" r="3.2" fill="'+color+'"/>'+
+      '<rect x="'+(mx-4)+'" y="'+(my-11)+'" width="'+(label.length*6.6+8)+'" height="16" fill="'+C.paper+'"/><text x="'+mx+'" y="'+(my+1)+'" font-size="10.5" font-family="IBM Plex Mono" fill="'+color+'">'+label+'</text></g>'}
+  o+=ptr(P(8.3,7.4,zE),P(2.5,8.1,zI+.05),'tokenURI(0)',C.iron,'6 4',-20);
+  o+=ptr(P(3.8,7.2,zI+.05),P(7.3,5,zI+.36),'«pdf»',C.iron,'6 4',0);
+  o+=ptr(P(3.8,6.7,zI+.05),P(10,4.6,zI+.06),'«image»',C.ink2,'2 3',10);
+  o+=ptr(P(7.3,6.85,zI),P(6,5.9,topP),'sha256 = huella',C.ink,'1 3',30);
+  if(step===4||step===0){var cc=P(8.3,7.4,zE+.32);o+='<circle cx="'+cc[0]+'" cy="'+cc[1]+'" r="34" fill="'+C.sig+'" opacity=".35" filter="url(#bl)"/>'}
+  isoSVG.innerHTML=o;
+  $$('#steps .st').forEach(function(el){el.classList.toggle('on',+el.dataset.s===step)});
+}
+var isoBox=$('#isoscroll'), lastIso=-1;
+function isoScroll(){var r=isoBox.getBoundingClientRect(),tot=r.height-innerHeight,p=tot>0?Math.min(1,Math.max(0,-r.top/tot)):0;
+  if(Math.abs(p-lastIso)>.002){lastIso=p;isoP=p;renderIso(p)}}
+
+/* ── 03 altitud ── */
+(function(){
+  var E=[
+    {n:'obra.pdf',v:9038926,l:'i',s:'13 págs. · 241–284 dpi · escaneo'},
+    {n:'portada.png',v:1151690,l:'i',s:'1134 × 1600 px · imagen del token'},
+    {n:'bytecode del contrato',v:6201,l:'e',s:'Obra.sol compilado · solc 0.8.37'},
+    {n:'metadata.json',v:937,l:'i',s:'name · description · image · pdf · sha256'},
+    {n:'tokenURI(0)',v:66,l:'e',s:'ipfs:// + CID de la metadata'},
+    {n:'huella sha256',v:32,l:'i',s:'64 caracteres hex · en la metadata'},
+    {n:'titular del token',v:20,l:'e',s:'una dirección de Ethereum'}
+  ];
+  var H=560, y=function(v){return (7.2-Math.log10(v))/6.2*H};
+  var h='<span class="colh" style="left:13%">IPFS</span><span class="colh" style="left:58%">Ethereum</span>';
+  for(var k=7;k>=1;k--){h+='<span class="ax" style="top:'+(y(Math.pow(10,k))-7)+'px">10<sup>'+k+'</sup> B</span>'}
+  E.forEach(function(e){h+='<div class="en '+e.l+'" style="left:'+(e.l==='i'?13:58)+'%;top:'+(y(e.v)-8)+'px"><div class="nm"><b>'+e.n+'</b><i></i><span>'+e.v.toLocaleString('es-AR')+' B</span></div><small>'+e.s+'</small></div>'});
+  h+='<span class="bot">Altitud · un nivel = ×10 bytes</span>';
+  $('#alt').innerHTML=h;
+})();
+
+/* ── 04 matriz ── */
+(function(){
+  var R=[{k:'loc',l:'Local / preparar'},{k:'ipub',l:'IPFS / publicar'},{k:'iver',l:'IPFS / verificar'},{k:'ew',l:'Ethereum / escribir'},{k:'er',l:'Ethereum / leer'},{k:'sig',l:'Firma / Boris'}];
+  var S=[
+    {t:'Controles previos',s:'20:54:58',a:0,d:4,r:['loc','er'],x:'OpenZeppelin 5.6.1, nodo IPFS (13 peers), Pinata, Etherscan, datos completos, wallets sin código, red chain 1, saldo suficiente.',g:'check'},
+    {t:'PDF y portada',s:'20:55:02',a:4,d:55,r:['loc'],x:'obra.pdf de 8.827 KB, sha256 ecf5344f…, portada generada de la primera página.',g:'doc'},
+    {t:'Calcular CIDs',s:'20:55:57',a:59,d:0,r:['loc','ipub'],x:'Carpeta bafybeigjk3j… y metadata bafkreiamj2a…, calculadas a partir del contenido.',g:'hash'},
+    {t:'Fijar en Pinata',s:'20:55:57',a:59,d:28,r:['ipub'],x:'Los dos objetos quedan en estado pinned en Pinata.',g:'pin'},
+    {t:'Verificar por gateways',s:'20:56:25',a:87,d:117,r:['iver'],x:'6 de 6 descargas por gateways independientes, idénticas byte a byte.',g:'globe'},
+    {t:'Compilar contrato',s:'20:58:22',a:204,d:0,r:['loc'],x:'Obra.sol con solc 0.8.37 y OpenZeppelin 5.6.1: 6.201 bytes.',g:'code'},
+    {t:'Deploy · Firma 1',s:'20:58:52',a:234,d:83,r:['ew','sig'],x:'Contrato 0x5542…ada6 en el bloque 26.100.914 (21:00:11).',g:'box',e:1},
+    {t:'Verificar código',s:'21:00:15',a:317,d:22,r:['er'],x:'Código fuente verificado y publicado en Etherscan.',g:'eye'},
+    {t:'Mint #0 · Firma 2',s:'21:01:06',a:368,d:20,r:['ew','sig'],x:'Token #0 en el bloque 26.100.920 (21:01:23), con su tokenURI fijo.',g:'coin',e:1},
+    {t:'Validar',s:'21:01:26',a:388,d:15,r:['er','iver'],x:'ownerOf y tokenURI leídos de la cadena; metadata y PDF bajados por gateway: sha256 correcto.',g:'check2'},
+    {t:'Cierre de la corrida',s:'21:01:41',a:403,d:0,r:['er','loc'],x:'Estado final leído de la cadena y registro de la corrida escrito.',g:'flag'}
+  ];
+  var G={check:'<path d="M6 13l5 5 9-11"/>',doc:'<path d="M7 3h9l4 4v16H7z"/><path d="M10 11h7M10 15h7M10 19h4"/>',hash:'<path d="M9 4L7 22M17 4l-2 18M4 9h18M3 16h18"/>',pin:'<circle cx="13" cy="10" r="5"/><path d="M13 15v8"/>',
+    globe:'<circle cx="13" cy="13" r="9"/><path d="M4 13h18M13 4c3 3 3 15 0 18M13 4c-3 3-3 15 0 18"/>',code:'<path d="M9 7l-6 6 6 6M17 7l6 6-6 6"/>',box:'<path d="M13 3l9 5v10l-9 5-9-5V8z"/><path d="M4 8l9 5 9-5M13 13v10"/>',
+    eye:'<path d="M2 13s4-7 11-7 11 7 11 7-4 7-11 7S2 13 2 13z"/><circle cx="13" cy="13" r="3"/>',coin:'<circle cx="13" cy="13" r="9"/><circle cx="13" cy="13" r="5"/>',check2:'<path d="M3 13l4 4 7-9M12 17l2 1 9-11"/>',flag:'<path d="M6 23V4h13l-3 5 3 5H6"/>'};
+  var m='<div></div>';
+  S.forEach(function(s,i){m+='<div class="hd" data-c="'+i+'"><span><b>'+String(i).padStart(2,'0')+'/</b>'+s.t+'</span></div>'});
+  m+='<div></div>';S.forEach(function(s,i){m+='<div class="th" data-c="'+i+'"><div><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.2">'+G[s.g]+'</svg></div></div>'});
+  m+='<div></div>';S.forEach(function(s,i){m+='<div class="tm" data-c="'+i+'"><u>'+s.s+'</u></div>'});
+  R.forEach(function(r,ri){m+='<div class="rl"><span>'+r.l+'</span></div>';
+    S.forEach(function(s,i){var on=s.r.indexOf(r.k)>=0, dot='';
+      if(on){dot=r.k==='sig'?'<i class="s"></i><i></i>':'<i'+(r.k==='ew'?' class="e"':'')+'></i>'}
+      m+='<div class="cl'+(ri===0?' r0':'')+'" data-c="'+i+'">'+dot+'</div>'})});
+  var mx=$('#mx');mx.innerHTML=m;
+  var T=403,d='';S.forEach(function(s,i){var z=s.d===0;d+='<div class="'+(s.e?'e':'')+(z?' z':'')+'" style="left:'+(s.a/T*100)+'%;width:'+(s.d/T*100)+'%"><span>'+String(i).padStart(2,'0')+'</span></div>'});
+  $('#dur').innerHTML=d;
+  var info=$('#mxinfo');
+  function show(i){var s=S[i];$$('#mx [data-c]').forEach(function(c){c.classList.toggle('hc',+c.dataset.c===i)});
+    info.innerHTML='<div class="k">'+String(i).padStart(2,'0')+'</div><div><h5>'+s.t+' <span class="mono" style="font-size:12px;color:var(--ink-3);font-weight:400">· '+s.s+' · '+(s.d?s.d+' s':'instantáneo')+'</span></h5><p>'+s.x+'</p></div>'}
+  mx.addEventListener('mouseover',function(e){var c=e.target.closest('[data-c]');if(c)show(+c.dataset.c)});
+  mx.addEventListener('click',function(e){var c=e.target.closest('[data-c]');if(c)show(+c.dataset.c)});
+  show(8);
+})();
+
+/* ── 05 film ── */
+(function(){
+  var W='../web/';
+  var F=[
+    {w:420,h:280,o:{img:W+'2026-10-01_bon07303-sala.jpg',mock:false,lab:'Foto · la sala · 20:39'},b:'Sala',c:'<b>20:39.</b> La sala de la Fundación Klemm, antes de la firma. Foto: Bonetto.'},
+    {w:420,h:280,o:{img:W+'2026-10-01_bon07360-firma.jpg',mock:false,lab:'Foto · la firma · 20:48'},b:'Firma',c:'<b>20:48.</b> Faivovich y Goldberg firman el comodato CI-01 sobre la mesa, con la pieza en el medio.'},
+    {w:420,h:280,o:{img:W+'2026-10-01_bon07421-pieza.jpg',mock:false,lab:'Foto · la pieza · 20:54'},b:'Pieza',c:'<b>20:54.</b> La pieza colgada de la viga con los años, de 2018 a 2105.'},
+    {w:215,h:280,o:{img:PORTADA,mock:false,lab:'portada.png · página 1'},b:'Papel',c:'<b>Comodato CI-01.</b> Primera página del escaneo, tal como quedó en IPFS.'},
+    {w:413,h:280,o:{img:W+'2026-10-01_20-55_terminal-controles.png',mock:false,lab:'Terminal · 20:55'},b:'Pantalla',c:'<b>20:54:58.</b> Arranca la corrida: controles previos y PDF. Captura de las 20:55.'},
+    {w:490,h:280,o:{img:W+'2026-10-01_21-01_firma2-mint-metamask.jpg',mock:false,lab:'FIRMA 2 · Mint · 21:01'},b:'Pantalla',c:'<b>21:01:06.</b> Página local de firma, FIRMA 2 · Mint, con MetaMask conectada. Cuadro de la grabación.'},
+    {w:490,h:280,o:{img:W+'2026-10-01_21-00_firma1-deploy-enviado.jpg',mock:false,lab:'MetaMask · 21:00'},b:'Wallet',c:'<b>21:00:11.</b> El deploy del contrato, enviado desde MetaMask y minado en el bloque 26.100.914. Cuadro de la grabación.'},
+    {w:390,h:280,o:{img:W+'2026-10-01_21-00_terminal-deploy-verificado.png',mock:false,lab:'Terminal · 21:00'},b:'Cadena',c:'<b>21:00:37.</b> Contrato minado y código verificado en Etherscan. Captura de las 21:00.'},
+    {w:390,h:280,o:{img:W+'2026-10-01_21-02_terminal-listo.png',mock:false,lab:'Terminal · 21:02'},b:'Cadena',c:'<b>21:02:54.</b> Corrida terminada: token #0 en el bloque 26.100.920 y los enlaces al explorador, a IPFS y al visor.'},
+    {w:470,h:280,o:{video:W+'2026-10-01_20-59_corrida_firma1-a-token0.mp4',poster:W+'2026-10-01_20-59_corrida_poster.jpg',mock:false,lab:'Video · la corrida · 20:59 → 21:03'},b:'Video',c:'<b>Video.</b> Grabación de pantalla de la corrida, de FIRMA 1 al token #0 (3 min 04 s, sin audio).'}
+  ];
+  var h='';F.forEach(function(f,i){h+='<div class="fc"><div class="bx"><span class="cap">'+f.b+' · '+String(i+1).padStart(2,'0')+'</span><div style="width:'+f.w+'px;max-width:72vw;height:'+f.h+'px">'+slot(f.o)+'</div></div><div class="cpt">'+f.c+'</div></div>'});
+  var film=$('#film');film.innerHTML=h+'<div style="flex:none;width:28px"></div>';
+  var cards=$$('#film .fc'),cnt=$('#fcount');
+  function cur(){var c=film.scrollLeft+film.clientWidth/2,b=0,bd=1e9;cards.forEach(function(el,i){var m=el.offsetLeft+el.offsetWidth/2,dd=Math.abs(m-c);if(dd<bd){bd=dd;b=i}});return b}
+  function go(i){i=Math.max(0,Math.min(cards.length-1,i));var el=cards[i];film.scrollTo({left:el.offsetLeft-(film.clientWidth-el.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
+  film.addEventListener('scroll',function(){cnt.textContent=String(cur()+1).padStart(2,'0')+' / '+String(cards.length).padStart(2,'0')},{passive:true});
+  $('#fprev').onclick=function(){go(cur()-1)};$('#fnext').onclick=function(){go(cur()+1)};
+  var down=false,sx=0,sl=0,moved=false;
+  film.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=film.scrollLeft;film.classList.add('drag')});
+  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>3)moved=true;film.scrollLeft=sl-dx});
+  addEventListener('pointerup',function(){if(!down)return;down=false;film.classList.remove('drag');if(moved)go(cur())});
+})();
+
+/* ── 06 huella ── */
+var REF='ecf5344f02f9ede779d02b3802c33a1f6a04258550a668ee185c6923c1d31782', V2='02941521e5de8655f64078100b401368c9791af4d66e7cb307460d93e01e6c1b';
+var hasSub=!!(window.crypto&&crypto.subtle);
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function sha(b){return crypto.subtle.digest('SHA-256',b).then(hex)}
+var base=null, bub=$('#bub');
+function drawBub(h){
+  var o='<defs><filter id="bb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>', ink=css('--ink'), ink3=css('--ink-3'), sig=css('--sig'), n=0;
+  for(var j=0;j<4;j++){var y=30+j*58;o+='<line x1="20" y1="'+y+'" x2="690" y2="'+y+'" stroke="'+ink3+'" stroke-dasharray="1 4"/><text x="700" y="'+(y+4)+'" font-size="10" fill="'+ink3+'">'+String(j*16).padStart(2,'0')+'</text>'}
+  for(var i=0;i<16;i++){var x=30+i*42;o+='<line x1="'+x+'" y1="14" x2="'+x+'" y2="220" stroke="'+ink3+'" stroke-dasharray="1 4"/>'}
+  var bubs='',dots='';
+  for(var k=0;k<64;k++){var i2=k%16,j2=Math.floor(k/16),x2=30+i2*42,y2=30+j2*58,ch=h?h[k]:'·',chg=h&&base&&h[k]!==base[k];
+    if(chg){n++;var r=12+(parseInt(h[k],16)||0)*1.1;bubs+='<circle cx="'+x2+'" cy="'+y2+'" r="'+r+'" fill="'+sig+'" opacity=".92" filter="url(#bb)"/><circle cx="'+x2+'" cy="'+y2+'" r="'+r+'" fill="none" stroke="'+ink+'" stroke-width=".5" opacity=".5"/>'}
+    dots+='<circle cx="'+x2+'" cy="'+y2+'" r="4.2" fill="'+ink+'"/><text x="'+(x2+7)+'" y="'+(y2-8)+'" font-size="12" fill="'+ink+'">'+ch+'</text>'}
+  bub.innerHTML=o+bubs+dots; $('#hcnt').textContent=n;
+}
+var ORIG='Buenos Aires, 1 de octubre de 2026';
+function upd(){if(!hasSub){drawBub(null);return}var go=function(){sha(new TextEncoder().encode($('#htxt').value)).then(drawBub)};if(base===null)sha(new TextEncoder().encode(ORIG)).then(function(h){base=h;go()});else go()}
+$('#htxt').addEventListener('input',upd);upd();
+var drop=$('#drop'),fi=$('#file'),res=$('#dres');
+function check(f){if(!f)return;if(!hasSub){res.textContent='Este navegador no permite calcular la huella.';return}
+  res.innerHTML='<span class="type">calculando…</span>';
+  f.arrayBuffer().then(sha).then(function(h){res.innerHTML=(h===REF?'<div class="ok">Coincide: es el documento del token #0</div>':h===V2?'<div>Es la versión revisada del escaneo, no el archivo del token #0.</div>':'<div>No coincide con el documento del token #0.</div>')+'<div class="hx">'+h+'</div>'})}
+drop.onclick=function(){fi.click()};drop.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+fi.onchange=function(){check(fi.files[0])};
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('over')})});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('over')})});
+drop.addEventListener('drop',function(e){check(e.dataTransfer.files[0])});
+
+/* ── 08 hélice ── */
+var HX={};
+function renderHelix(){
+  var svg=$('#helix'),Y0=2018.4,Y1=2105.52,cx=470,rx=380,ry=62,top=200,py=10.6;
+  var C={ink:css('--ink'),ink2:css('--ink-2'),ink3:css('--ink-3'),sig:css('--sig'),iron:css('--iron'),paper:css('--paper')};
+  function pt(y){var a=2*Math.PI*(y-2018)/10+Math.PI;return [cx+rx*Math.cos(a), top+(y-Y0)*py+ry*Math.sin(a), Math.sin(a)]}
+  HX.pt=pt;HX.Y0=Y0;HX.Y1=Y1;
+  var era=function(y){return y<2025.52?'f':y<2032.4?'c':'u'};
+  var back='',front='',strands='',ticks='',web='';
+  for(var y=2019;y<=2095;y++){var a=pt(y),b=pt(y+10);strands+='M'+a[0].toFixed(1)+','+a[1].toFixed(1)+'L'+b[0].toFixed(1)+','+b[1].toFixed(1)}
+  var tk=pt(2026.75);
+  for(var d=2030;d<=2100;d+=10){var q=pt(d);web+='M'+tk[0].toFixed(1)+','+tk[1].toFixed(1)+'L'+q[0].toFixed(1)+','+q[1].toFixed(1)}
+  var stp=.08;
+  for(var t=Y0;t<Y1;t+=stp){var a1=pt(t),a2=pt(Math.min(t+stp,Y1)),e=era(t),fr=a1[2]>0;
+    var w=e==='f'?3.2:e==='c'?7:2.2, c=e==='f'?C.ink:C.sig, op=e==='u'?(fr?.85:.4):(fr?1:.5);
+    var seg='<line x1="'+a1[0].toFixed(1)+'" y1="'+a1[1].toFixed(1)+'" x2="'+a2[0].toFixed(1)+'" y2="'+a2[1].toFixed(1)+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" opacity="'+op+'"/>';
+    if(fr)front+=seg;else back+=seg}
+  for(var yy=2019;yy<=2105;yy++){var p=pt(yy);ticks+='<line x1="'+p[0].toFixed(1)+'" y1="'+(p[1]-5).toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+(p[1]+5).toFixed(1)+'" stroke="'+C.ink+'" stroke-width="'+(p[2]>0?1.2:.6)+'" opacity="'+(p[2]>0?.9:.45)+'"/>'}
+  function tag(y,txt,col,dy){var p=pt(y),w=txt.length*7.4+14,x=p[0]-w/2,yy2=p[1]+(dy||-34);
+    return '<g><path d="M'+(p[0]-5)+','+(yy2+20)+' L'+p[0]+','+(yy2+26)+' L'+(p[0]+5)+','+(yy2+20)+'" fill="'+(col||'#121211')+'"/><rect x="'+x+'" y="'+yy2+'" width="'+w+'" height="21" fill="'+(col||'#121211')+'"/><text x="'+p[0]+'" y="'+(yy2+15)+'" text-anchor="middle" font-size="12.5" font-weight="500" fill="#fff">'+txt+'</text></g>'}
+  var tags='';for(var dd=2020;dd<=2100;dd+=10){var q=pt(dd),tx=cx+rx+40;tags+='<line x1="'+q[0].toFixed(1)+'" y1="'+q[1].toFixed(1)+'" x2="'+tx+'" y2="'+q[1].toFixed(1)+'" stroke="'+C.ink+'" stroke-width=".6" stroke-dasharray="1 3"/><circle cx="'+q[0].toFixed(1)+'" cy="'+q[1].toFixed(1)+'" r="2.5" fill="'+C.ink+'"/><path d="M'+tx+','+(q[1]-10.5)+' l-6,10.5 l6,10.5z" fill="#121211"/><rect x="'+tx+'" y="'+(q[1]-10.5)+'" width="50" height="21" fill="#121211"/><text x="'+(tx+25)+'" y="'+(q[1]+4.5)+'" text-anchor="middle" font-size="12.5" font-weight="500" fill="#fff">'+dd+'</text>'}
+  tags+=tag(2018.4,'25·5·2018 · inicio')+tag(2025.52,'9·7·2025 · fin Fundacional',null,-40)+tag(2026.75,'1·10·2026 · token #0',C.iron,-40)+tag(2032.4,'25·5·2032 · fin CI-01',null,16)+tag(2105.52,'9·7·2105 · Sociedad Científica Argentina',null,18);
+  function thumb(y,href,dx,dy,w,h,lab,mock,simtxt){var p=pt(y),x=p[0]+dx,yy3=p[1]+dy,RED=css('--red');
+    return (mock?'<g class="sim" data-sim="'+simtxt+'">':'<g>')+'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+(x+w/2)+'" y2="'+(yy3+h/2)+'" stroke="'+C.ink+'" stroke-width=".6"/><rect x="'+(x-1)+'" y="'+(yy3-1)+'" width="'+(w+2)+'" height="'+(h+2)+'" fill="'+C.ink+'"/><image href="'+href+'" x="'+x+'" y="'+yy3+'" width="'+w+'" height="'+h+'" preserveAspectRatio="xMidYMin slice" style="filter:grayscale(1) contrast(1.1)"/>'+(mock?'<g class="simg"><rect x="'+(x-2)+'" y="'+(yy3-2)+'" width="'+(w+4)+'" height="'+(h+4)+'" fill="none" stroke="'+RED+'" stroke-width="2"/><rect x="'+x+'" y="'+yy3+'" width="46" height="14" fill="'+RED+'"/><text class="simn" x="'+(x+5)+'" y="'+(yy3+10.5)+'" font-size="8.5" font-family="IBM Plex Mono" fill="#fff" letter-spacing=".06em">SIM</text></g>':'')+'<text x="'+x+'" y="'+(yy3+h+14)+'" font-size="10.5" font-family="IBM Plex Mono" fill="'+C.ink+'">'+lab+'</text></g>'}
+  var th=thumb(2026.75,PORTADA,-185,40,96,70,'token #0 · portada',false)+thumb(2018.4,'../web/2018-06-01_carta-lacma.jpg',-20,-175,100,72,'2018 · carta a LACMA, 1·6',false)+thumb(2025.52,'../web/2025-07-09_certificado-custodia-fundacional.jpg',-40,70,100,72,'certificado · NFT 9·7·2025',false)+thumb(2105.52,'../web/2105_contorno-meteorito.jpg',-330,-60,110,78,'2105 · el meteorito, velado',false);
+  var cur=pt(2026.9);
+  svg.innerHTML='<path d="'+strands+'" stroke="'+C.ink3+'" stroke-width=".5" opacity=".45" fill="none"/>'+back+'<path class="dr" pathLength="1" d="'+web+'" stroke="'+C.iron+'" stroke-width=".7" opacity=".55" fill="none"/>'+ticks+front+
+    '<circle cx="'+tk[0]+'" cy="'+tk[1]+'" r="20" fill="'+C.iron+'" opacity=".25"/><circle cx="'+tk[0]+'" cy="'+tk[1]+'" r="6" fill="'+C.iron+'" stroke="'+C.paper+'" stroke-width="2"/>'+th+tags+'<circle id="hcur" r="6" fill="none" stroke="'+C.ink+'" stroke-width="1.5" opacity="0"/>';
+}
+renderHelix();
+(function(){var svg=$('#helix'),rd=$('#hread'),wrap=$('.hx-wrap');
+  function era(y){return y<2025.52?'Custodia Fundacional':y<2032.4?'CI-01 · Fundación Klemm':'custodias siguientes'}
+  svg.addEventListener('pointermove',function(e){var r=svg.getBoundingClientRect(),sx=1000/r.width,mx=(e.clientX-r.left)*sx,my=(e.clientY-r.top)*sx,b=null,bd=1e9;
+    for(var y=HX.Y0;y<=HX.Y1;y+=.05){var p=HX.pt(y),d=(p[0]-mx)*(p[0]-mx)+(p[1]-my)*(p[1]-my)-(p[2]>0?200:0);if(d<bd){bd=d;b=[y,p]}}
+    if(bd>2500){rd.style.opacity=0;$('#hcur').setAttribute('opacity',0);return}
+    var c=$('#hcur');c.setAttribute('cx',b[1][0]);c.setAttribute('cy',b[1][1]);c.setAttribute('opacity',1);
+    var wr=wrap.getBoundingClientRect();rd.style.left=(r.left-wr.left+b[1][0]/sx)+'px';rd.style.top=(r.top-wr.top+b[1][1]/sx)+'px';
+    rd.textContent=Math.floor(b[0])+' · '+era(b[0]);rd.style.opacity=1});
+  svg.addEventListener('pointerleave',function(){rd.style.opacity=0;$('#hcur').setAttribute('opacity',0)});
+})();
+
+/* ── 09 lectura en vivo ── */
+var RPC='https://ethereum-rpc.publicnode.com',CT='0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6',Z='0'.repeat(64),URI='ipfs://bafkreiamj2aryi2bcsnoksiqev64srl2fvvxvmsgvzabfozg7q36natkwy';
+function rpc(m,p){return fetch(RPC,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:m,params:p})}).then(function(r){return r.json()}).then(function(j){if(j.error)throw j.error;return j.result})}
+function call(d){return rpc('eth_call',[{to:CT,data:d},'latest'])}
+function str(r){var h=r.slice(2),o=parseInt(h.slice(0,64),16)*2,n=parseInt(h.slice(o,o+64),16)*2,b=h.slice(o+64,o+64+n),a=[];for(var i=0;i<b.length;i+=2)a.push(parseInt(b.substr(i,2),16));return new TextDecoder().decode(new Uint8Array(a))}
+function live(){var st=$('#lst'),ld=$('#ld');st.textContent='Consultando Ethereum…';
+  Promise.all([call('0x95d89b41'),call('0xc87b56dd'+Z),call('0x6352211e'+Z),rpc('eth_blockNumber',[])]).then(function(r){
+    var sy=str(r[0]),u=str(r[1]),b=parseInt(r[3],16);
+    $('#lv-s').innerHTML=sy.replace(/[<>&]/g,'')+'<small>leído del contrato</small>';
+    $('#lv-u').innerHTML=u.slice(0,19)+'…'+u.slice(-6)+'<small>'+(u===URI?'coincide con la ficha':'no coincide: revisar')+'</small>';
+    $('#lv-n').innerHTML='existe<small>ownerOf(0) responde</small>';
+    $('#lv-b').innerHTML=b.toLocaleString('es-AR')+'<small>en vivo · '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})+'</small>';
+    st.textContent='Paso 1 · en vivo desde Ethereum';ld.classList.add('on')
+  }).catch(function(){st.textContent='Paso 1 · última verificación 27·11·2026';ld.classList.remove('on')})}
+$('#lrf').onclick=live;
+var lio=new IntersectionObserver(function(es){if(es[0].isIntersecting){live();lio.disconnect()}});lio.observe($('.inst'));
+
+/* copiar */
+$$('.cp').forEach(function(b){b.onclick=function(){if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.c).then(function(){b.textContent='copiado';setTimeout(function(){b.textContent='copiar'},1400)},function(){})}});
+
+/* ── v0.4 · cinta de datos ── */
+(function(){var t='sha256 ecf5344f02f9ede779d02b3802c33a1f6a04258550a668ee185c6923c1d31782<i>●</i>contrato 0x55425D4E1a2D66d8d3689D7b1004E4A382f9ada6<i>●</i>token #0 · bloque 26.100.920 · 21:01:23 Buenos Aires<i>●</i>tokenURI ipfs://bafkreiamj2aryi2bcsnoksiqev64srl2fvvxvmsgvzabfozg7q36natkwy<i>●</i>carpeta bafybeigjk3joeonc4lxoarj73kw2lqbucyo5hz74ob5vhnpzebmlevquqy<i>●</i>FG2105 · ERC-721 · Ethereum mainnet<i>●</i>';
+  $('#tk').innerHTML='<span>'+t+'</span><span>'+t+'</span>'})();
+
+/* ── v0.4 · títulos partidos por palabra ── */
+function split(el){var d=0;function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var parts=c.textContent.split(/(\s+)/),fr=document.createDocumentFragment();parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(' '));return}var w=document.createElement('span');w.className='w';var s=document.createElement('span');s.textContent=p;s.style.transitionDelay=(d++*42)+'ms';w.appendChild(s);fr.appendChild(w)});n.replaceChild(fr,c)}else if(c.nodeType===1)walk(c)})}walk(el);el.classList.add('sp')}
+$$('.sh h2, .hero h1').forEach(split);
+setTimeout(function(){$('.hero h1').classList.add('in')},120);
+
+/* ── v0.4 · contadores ── */
+(function(){var els=$$('[data-count]');if(!els.length)return;var fmt=function(v){return Math.round(v).toLocaleString('es-AR')};
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);var el=e.target,end=+el.dataset.count;if(reduce){el.textContent=fmt(end);return}var t0=performance.now(),D=1500;
+    (function st(t){var p=Math.min(1,(t-t0)/D),q=1-Math.pow(1-p,3);el.textContent=fmt(end*q);if(p<1)requestAnimationFrame(st)})(t0)})},{threshold:.4});
+  els.forEach(function(el){el.textContent='0';o.observe(el)})})();
+
+/* ── v0.4 · marcas de sección en la barra ── */
+var segs=$('#segs');
+function buildSegs(){var h=root.scrollHeight-innerHeight;segs.innerHTML='';secs.forEach(function(s){if(s.dataset.n==='00')return;var p=Math.min(1,s.offsetTop/h);segs.insertAdjacentHTML('beforeend','<a href="#'+s.id+'" title="'+s.dataset.n+' · '+s.dataset.title+'" style="left:'+(p*100).toFixed(2)+'%"></a>')})}
+buildSegs();addEventListener('load',buildSegs);addEventListener('resize',buildSegs);
+
+/* ── v0.4 · hoja de contactos ── */
+$('#fsheet').onclick=function(){var f=$('#film'),on=f.classList.toggle('sheet');this.classList.toggle('on',on);this.textContent=on?'Tira':'Hoja de contactos'};
+
+/* ── v0.4 · retícula ── */
+(function(){var c=$('#cur');if(!matchMedia('(pointer:fine)').matches)return;root.classList.add('fine');var lab=c.querySelector('i');
+  addEventListener('pointermove',function(e){c.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';c.classList.add('on');
+    var t=e.target;if(!t||!t.closest)return;var act=t.closest('a,button,input,label,[data-c],.cl,.fc,#drop,[data-go],.en,#helix');c.classList.toggle('act',!!act);
+    var l=t.closest('[data-cur]');if(l){lab.textContent=l.dataset.cur;c.classList.add('lab')}else c.classList.remove('lab')});
+  document.documentElement.addEventListener('pointerleave',function(){c.classList.remove('on')});
+  addEventListener('pointerdown',function(){c.classList.add('dn')});addEventListener('pointerup',function(){c.classList.remove('dn')});
+})();
+
+/* ── v0.4 · registro de datos simulados ── */
+function audit(){var els=$$('[data-sim]'),n=0,list=$('#audl');list.innerHTML='';
+  els.forEach(function(el){n++;el.setAttribute('data-sn',n);var tn=el.querySelector&&el.querySelector('.simn');if(tn)tn.textContent='SIM '+n;
+    var sec=el.closest('section[data-n]');var kind=el.classList.contains('txt')?'texto':el.querySelector('.scr')?'pantalla dibujada':'imagen';
+    list.insertAdjacentHTML('beforeend','<li data-go="'+n+'"><b>'+String(n).padStart(2,'0')+'</b><span>'+el.dataset.sim+'<small>'+(sec?sec.dataset.n+' · '+sec.dataset.title:'')+' · '+kind+'</small></span></li>')});
+  $('#simn').textContent=n;$('#audn').textContent=n;
+  list.onclick=function(e){var li=e.target.closest('[data-go]');if(!li)return;var el=document.querySelector('[data-sn="'+li.dataset.go+'"]');if(!el)return;
+    if(innerWidth<900)audOn(false);el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    if(el.closest('#film')){var fc=el.closest('.fc'),film=$('#film');if(fc&&!film.classList.contains('sheet'))film.scrollTo({left:fc.offsetLeft-(film.clientWidth-fc.offsetWidth)/2,behavior:'smooth'})}}}
+audit();
+
+/* loop */
+var tick=false;
+function frame(){tick=false;onScroll();isoScroll()}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});
+addEventListener('resize',function(){lastIso=-1;frame()});
+renderIso(0);frame();
+})();
+</script>
+</body>
+</html>
