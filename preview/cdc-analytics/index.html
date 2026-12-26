@@ -355,7 +355,7 @@ body.paused .eq i{animation-play-state:paused}
 <div class="run top">
   <div class="cap b">CDC Analytics<br>Lectura de<br>repositorio</div>
   <div class="cap c">Vol. 01<br>23/12/26</div>
-  <div class="r"><button id="runaud" class="cap">▶ <span class="w">Audio </span>2:01</button><button id="theme" class="cap" aria-label="Cambiar tema">◐ Tema</button><button id="openidx" class="cap">Índice ↗</button></div>
+  <div class="r"><button id="runaud" class="cap">▶ <span class="w">Audio </span>2:00</button><button id="theme" class="cap" aria-label="Cambiar tema">◐ Tema</button><button id="openidx" class="cap">Índice ↗</button></div>
 </div>
 <div class="run bot">
   <div class="cap b">Página<br>(<span id="pg">00</span>/08)</div>
@@ -617,7 +617,7 @@ body.paused .eq i{animation-play-state:paused}
       <div data-r>
         <p style="color:var(--ink)">Lectura del código de <code>kenarab/cdc-analytics</code> (rama <code>main</code>, último push 21·12·2026), sin ejecutar nada.</p>
         <p>Las cifras de mercado vienen del registro de campañas del <code>README.md</code> y de <code>docs/insights-2019-2023.md</code>; no se recalcularon porque los datos viven en Dropbox, fuera del repo. Líneas de código y commits: conteo propio sobre el clon.</p>
-        <p>Audio: voz sintética (macOS, Paulina), 2:01.</p>
+        <p>Audio: voz sintética (macOS, Paulina), 2:00.</p>
       </div>
     </div>
   </div>
@@ -628,7 +628,7 @@ body.paused .eq i{animation-play-state:paused}
 <!-- audio -->
 <div id="dock" class="hide" role="region" aria-label="Audio del documento">
   <button id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24" id="icon"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></button>
-  <div><div class="l1"><span class="cap" id="chap">Escuchá el documento · 2 min</span><span class="mono" id="time">0:00 / 2:01</span></div><div id="scrub"><div id="fillp"></div></div></div>
+  <div><div class="l1"><span class="cap" id="chap">Escuchá el documento · 2 min</span><span class="mono" id="time">0:00 / 2:00</span></div><div id="scrub"><div id="fillp"></div></div></div>
   <button id="follow" class="on">Seguir</button>
 </div>
 <audio id="audio" src="cdc-analytics-explicacion.m4a" preload="metadata"></audio>
@@ -867,7 +867,7 @@ function ticks(){$$('#scrub .tk2').forEach(function(t){t.remove()});CH.slice(1).
 ticks();
 au.addEventListener('loadedmetadata',function(){if(isFinite(au.duration)){DUR=au.duration;ticks();$('#time').textContent='0:00 / '+fmt(DUR)}});
 function toggle(){if(au.paused)au.play();else au.pause()}
-function setIcon(p){icon.innerHTML=p?'<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>':'<path d="M6 4v16l14-8z" fill="currentColor"/>';document.body.classList.toggle('paused',!p);$('#runaud').innerHTML=(p?'❚❚ ':'▶ ')+'<span class="w">Audio </span>'+(p?fmt(au.currentTime):'2:01')}
+function setIcon(p){icon.innerHTML=p?'<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>':'<path d="M6 4v16l14-8z" fill="currentColor"/>';document.body.classList.toggle('paused',!p);$('#runaud').innerHTML=(p?'❚❚ ':'▶ ')+'<span class="w">Audio </span>'+(p?fmt(au.currentTime):'2:00')}
 $('#play').onclick=toggle;$('#runaud').onclick=toggle;
 au.onplay=function(){setIcon(true);$('#dock').classList.remove('hide')};au.onpause=function(){setIcon(false)};
 au.onended=function(){setIcon(false);secs.forEach(function(s){s.classList.remove('speaking')});cur=-1;$('#chap').textContent='Fin · volvé a escuchar cuando quieras'};
