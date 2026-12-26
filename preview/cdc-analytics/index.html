@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>cdc-analytics · lectura del repositorio</title>
+<meta name="description" content="Qué hay en kenarab/cdc-analytics, de qué se trata y cómo funciona: el pipeline que mide el mercado de meteoritos de Campo del Cielo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@300;400;500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{
+  --paper:#E7E6E1; --paper-2:#DCDBD5; --plane:#EFEEE9;
+  --stone:#8D8C87; --stone-2:#81807B; --on-stone:#141413; --on-stone-2:#2E2E2B; --on-stone-3:#4E4D49;
+  --ink:#121211; --ink-2:#46463F; --ink-3:#86857E; --line:#BDBCB5; --faint:#D2D1CA;
+  --sig:#D4E030; --sig-2:#B9C41E; --iron:#A3452B; --red:#E0261C;
+  --black:#0D0D0C; --on-black:#E7E6E1; --on-black-3:#7A7973;
+  --chk-a:#DEDEDA; --chk-b:#E8E8E4;
+  --c3:#8D8C87; --c4:#B9C41E;
+  --grot:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --type:'Courier Prime','Courier New',Courier,monospace;
+  --grain:.55;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121211; --paper-2:#1A1A18; --plane:#171715;
+    --stone:#2A2A27; --stone-2:#31312D; --on-stone:#E0DFD8; --on-stone-2:#B3B2AA; --on-stone-3:#86857E;
+    --ink:#E3E2DB; --ink-2:#A9A8A0; --ink-3:#6E6D66; --line:#36362F; --faint:#24241F;
+    --iron:#D26C4D; --red:#FF4A3D; --black:#070707; --chk-a:#191918; --chk-b:#1E1E1C; --grain:.3;
+    --c3:#77766F; --c4:#D4E030;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121211; --paper-2:#1A1A18; --plane:#171715;
+  --stone:#2A2A27; --stone-2:#31312D; --on-stone:#E0DFD8; --on-stone-2:#B3B2AA; --on-stone-3:#86857E;
+  --ink:#E3E2DB; --ink-2:#A9A8A0; --ink-3:#6E6D66; --line:#36362F; --faint:#24241F;
+  --iron:#D26C4D; --red:#FF4A3D; --black:#070707; --chk-a:#191918; --chk-b:#1E1E1C; --grain:.3;
+  --c3:#77766F; --c4:#D4E030;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--grot);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .45s,color .45s}
+html.fine,html.fine *{cursor:none!important}
+::selection{background:var(--sig);color:#121211}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sig);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.type{font-family:var(--type)}
+.cap{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;line-height:1.25}
+code{font-family:var(--mono);font-size:.84em;background:var(--paper-2);padding:0 4px;word-break:break-word}
+#grain{position:fixed;inset:0;pointer-events:none;opacity:var(--grain);mix-blend-mode:multiply;z-index:90;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+:root[data-theme="dark"] #grain{mix-blend-mode:screen}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) #grain{mix-blend-mode:screen}}
+
+/* ── running header / footer (libro) ── */
+.run{position:fixed;left:0;right:0;z-index:80;display:grid;grid-template-columns:1fr auto 1fr;gap:24px;padding:14px 22px;color:var(--ink);pointer-events:none;transition:color .3s}
+.run.inv{color:#E7E6E1}
+.run.blend{color:#fff;mix-blend-mode:difference}
+.run.stone{color:var(--on-stone)}
+.run>*{pointer-events:auto}
+.run.top{top:0}
+.run.bot{bottom:0;align-items:end}
+.run .c{text-align:center}
+.run .r{text-align:right;display:flex;justify-content:flex-end;gap:18px;align-items:flex-start}
+.run .b::before{content:"●";font-size:7px;vertical-align:2px;margin-right:6px}
+.run button{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--sig);z-index:81;width:0}
+@media (max-width:760px){.run{padding:10px 14px;gap:10px;grid-template-columns:1fr 1fr}.run .c{display:none}.run .r{gap:12px}#runaud .w{display:none}}
+
+/* ── índice ── */
+#idx{position:fixed;inset:0;z-index:95;background:var(--black);color:var(--on-black);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s}
+#idx.on{opacity:1;pointer-events:auto}
+#idx ol{list-style:none;margin:0;padding:0;text-align:center}
+#idx li a{display:grid;grid-template-columns:52px auto;gap:14px;justify-content:center;text-decoration:none;padding:6px 0;font-size:clamp(16px,2.2vw,22px);font-weight:300;letter-spacing:.01em;color:var(--on-black-3);transition:color .2s}
+#idx li a span{font-family:var(--mono);font-size:12px;padding-top:.5em;text-align:right}
+#idx li a:hover,#idx li a.cur{color:var(--on-black)}
+#idx li a.cur span{color:var(--sig)}
+#idx .x{position:absolute;top:16px;right:22px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+
+/* ── estructura ── */
+.sec{position:relative;padding:130px 0 120px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px;position:relative}
+.sh{display:grid;grid-template-columns:minmax(170px,auto) minmax(0,1fr) auto;gap:10px 34px;align-items:start;margin-bottom:46px}
+.code{position:relative;font-weight:300;font-size:clamp(54px,8.4vw,128px);line-height:.8;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.sh .code::after{content:"";position:absolute;left:.04em;right:0;bottom:-14px;height:4px;background:var(--sig);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.sec.speaking .sh .code::after{transform:none}
+.sh h2{font-weight:400;font-size:clamp(22px,2.3vw,32px);line-height:1.08;letter-spacing:-.01em;margin:.15em 0 0;max-width:19ch;text-wrap:balance}
+.sh .mt{text-align:right;color:var(--ink-3);display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.seek{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border:1px solid currentColor;padding:6px 9px;color:var(--ink);display:inline-flex;gap:7px;align-items:center;transition:background .2s,color .2s,border-color .2s}
+.seek:hover{background:var(--sig);color:#121211;border-color:var(--sig)}
+.sec.speaking .seek{background:var(--sig);color:#121211;border-color:var(--sig)}
+.seek .eq{display:none}
+.sec.speaking .seek .eq{display:inline-flex}
+p{margin:0 0 14px;max-width:62ch;text-wrap:pretty;color:var(--ink-2)}
+.paren{position:relative;padding:0 26px;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;font-weight:500;max-width:46ch}
+.paren::before,.paren::after{position:absolute;top:-.12em;font-size:5.6em;line-height:1;font-weight:200;letter-spacing:0}
+.paren::before{content:"(";left:-4px}
+.paren::after{content:")";right:-4px}
+.arrow{display:inline-block;font-weight:200;font-size:34px;line-height:1}
+.note{font-family:var(--type);font-size:13px;color:var(--ink-3);max-width:66ch}
+.lede1{max-width:62ch;margin:0 0 34px}
+/* variantes de sección: redefinen la tinta para que gráficos y textos se adapten */
+.sec.stone{background:var(--stone);--ink:var(--on-stone);--ink-2:var(--on-stone-2);--ink-3:var(--on-stone-3);--line:rgba(0,0,0,.22);--faint:rgba(0,0,0,.14);--paper-2:rgba(255,255,255,.14);--ring:var(--stone);color:var(--ink)}
+.sec.black{background:var(--black);--ink:#E7E6E1;--ink-2:#b5b4ad;--ink-3:#7A7973;--line:#36362F;--faint:#24241F;--paper-2:#1c1c1a;--iron:#D26C4D;--c3:#77766F;--c4:#D4E030;--ring:var(--black);color:var(--ink)}
+.sec.check{background-color:var(--chk-b);background-image:conic-gradient(var(--chk-a) 25%,transparent 0 50%,var(--chk-a) 0 75%,transparent 0);background-size:18px 18px}
+.sec.check .sh .code,.sec.check .sh h2,.sec.check .sh .mt{background:var(--paper);padding:4px 8px;justify-self:start}
+.sec.check .sh .mt{justify-self:end}
+@media (max-width:760px){.sec{padding:92px 0 80px}.wrap{padding:0 16px}.sh{grid-template-columns:1fr;gap:10px;margin-bottom:30px}.sh .mt{text-align:left;align-items:flex-start}}
+[data-r]{opacity:0;transform:translateY(16px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+[data-r].in{opacity:1;transform:none}
+
+/* ── retícula, segmentos, grilla, ayuda, cinta ── */
+#cur{position:fixed;left:0;top:0;pointer-events:none;z-index:99;mix-blend-mode:difference;opacity:0;transition:opacity .3s}
+#cur.on{opacity:1}
+#cur b{display:block;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid #fff;border-radius:50%;position:relative;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+#cur b::before,#cur b::after{content:"";position:absolute;background:#fff;left:50%;top:50%;transition:opacity .2s}
+#cur b::before{width:1px;height:9px;margin:-4.5px 0 0 -.5px}#cur b::after{height:1px;width:9px;margin:-.5px 0 0 -4.5px}
+#cur.act b{transform:scale(1.7)}#cur.act b::before,#cur.act b::after{opacity:0}
+#cur.dn b{transform:scale(.75)}
+#cur i{position:absolute;left:0;top:24px;transform:translateX(-50%);font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;color:#fff;opacity:0;transition:opacity .2s}
+#cur.lab i{opacity:1}
+@media (pointer:coarse){#cur{display:none}}
+#segs{position:fixed;left:0;right:0;top:0;height:8px;z-index:82;pointer-events:none}
+#segs a{position:absolute;top:0;width:1px;height:7px;padding:0 4px;background:var(--ink);background-clip:content-box;opacity:.45;pointer-events:auto;transition:opacity .2s}
+#segs a:hover{opacity:1;height:10px}
+#grid{position:fixed;inset:0;z-index:89;pointer-events:none;display:none}
+#grid.on{display:block}
+#grid div{max-width:1320px;height:100%;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+#grid div i{background:rgba(224,38,28,.06);border-left:1px solid rgba(224,38,28,.3);border-right:1px solid rgba(224,38,28,.3)}
+#help{position:fixed;left:50%;bottom:130px;transform:translate(-50%,10px);background:var(--black);color:var(--on-black);font-family:var(--mono);font-size:11px;padding:14px 18px;z-index:97;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;display:grid;grid-template-columns:auto auto;gap:5px 20px;white-space:nowrap}
+#help.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#help b{font-weight:500;color:var(--sig)}
+.tick{overflow:hidden;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:9px 0;white-space:nowrap;color:var(--ink-2)}
+.tick .tk{display:inline-flex;animation:tk 70s linear infinite;will-change:transform}
+.tick:hover .tk{animation-play-state:paused}
+.tick .tk>span{flex:none;padding-right:40px}
+.tick .tk>span i{font-style:normal;color:var(--iron);padding:0 14px}
+@keyframes tk{to{transform:translateX(-50%)}}
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.sp .w span{display:inline-block;transform:translateY(108%);transition:transform .95s cubic-bezier(.2,.8,.2,1)}
+.in .sp .w span,.sp.in .w span{transform:none}
+.mgw{position:relative}
+.mg{position:absolute;right:0;top:4px;width:230px;font-family:var(--type);font-size:11.5px;line-height:1.4;color:var(--ink-3);border-left:1px solid var(--ink-3);padding-left:12px;margin:0}
+@media (max-width:1100px){.mg{display:none}}
+@supports (animation-timeline: view()){
+  .hero .ph .rock{transform:scale(1.18);animation:rockpar linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  @keyframes rockpar{to{transform:scale(1.18) translateY(12%)}}
+  .sh .code{animation:codepar linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  @keyframes codepar{from{transform:translateX(-.12em)}to{transform:none}}
+}
+
+/* ── 00 portada ── */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.hero .ph{position:relative;background:#2c2c2a;overflow:hidden;color:#fff}
+.hero .ph .rock{position:absolute;inset:0;width:100%;height:100%}
+.hero .ph .code{position:absolute;left:24px;bottom:58px;font-size:clamp(90px,15vw,230px);color:#fff;mix-blend-mode:difference}
+.hero .ph .paren{position:absolute;left:30px;top:120px;color:#fff;max-width:36ch;font-size:10.5px}
+.hero .ph .paren+.arrow{position:absolute;left:calc(30px + 36ch + 60px);top:150px;color:#fff}
+.hero .ph .lab{position:absolute;right:16px;bottom:58px;font-family:var(--type);font-size:11px;color:#fff;opacity:.75;text-align:right}
+.hero .tx{padding:120px 34px 70px;display:flex;flex-direction:column;gap:30px}
+.hero h1{font-weight:300;font-size:clamp(40px,5.4vw,84px);line-height:.94;letter-spacing:-.035em;margin:0;max-width:11ch}
+.hero h1 em{font-style:normal;color:var(--ink-3)}
+.hero .meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 36px;color:var(--ink-3)}
+.hero .meta b{display:block;color:var(--ink);font-weight:500}
+.hero .facts-row{display:flex;flex-wrap:wrap;gap:4px 22px;font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.hero .facts-row span::before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;vertical-align:1px;background:var(--ink-3)}
+.hero .facts-row span.r::before{background:var(--ink)}
+.hero .facts-row span.py::before{background:var(--iron)}
+.toc{list-style:none;margin:auto 0 0;padding:0;columns:2;column-gap:28px}
+.toc li a{display:grid;grid-template-columns:44px 1fr;text-decoration:none;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:500;padding:5px 0;border-top:1px solid var(--faint);break-inside:avoid}
+.toc li a span{font-family:var(--mono);font-weight:400;color:var(--ink-3)}
+.toc li a:hover{color:var(--iron)}
+.seal{border-top:1px solid var(--ink);padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:baseline}
+.seal .hx{font-family:var(--mono);font-size:clamp(12px,1.05vw,14px);letter-spacing:.06em;word-break:break-all;line-height:1.35}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero .ph{min-height:72vh}.hero .tx{padding:44px 16px 70px}.hero .ph .paren+.arrow{display:none}.hero .ph .paren{left:24px;right:24px;top:92px}.seal{grid-template-columns:1fr}}
+
+/* ── piezas comunes ── */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}
+.facts h4{font-weight:500;font-size:19px;letter-spacing:.01em;text-transform:uppercase;margin:0 0 14px}
+.facts h4 .an{display:inline-block;width:1.4em;color:var(--iron)}
+.facts .f{font-family:var(--type);font-size:13px;line-height:1.45;margin-bottom:14px;color:var(--ink)}
+.fr{position:relative;border:1px solid var(--ink);padding:38px 16px 16px;min-width:0}
+.fr>.fl{position:absolute;top:9px;left:12px;font-size:12px;font-weight:500;letter-spacing:.02em;text-transform:uppercase}
+.fr>.fn{position:absolute;top:10px;right:12px;font-style:normal;font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.fr.paperbg{background:var(--paper)}
+.g-7-5{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px}
+@media (max-width:900px){.g-7-5,.facts{grid-template-columns:1fr}}
+.fig-h{font-weight:400;font-size:18px;line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;max-width:34ch}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 14px;font-size:12px;color:var(--ink-2)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:11px;height:11px;display:inline-block;box-shadow:inset 0 0 0 1px var(--ink)}
+.hatch-sw{background:repeating-linear-gradient(45deg,var(--ink-3) 0 1.5px,transparent 1.5px 4px)}
+svg{display:block;overflow:visible}
+.svg-label{font-family:var(--mono);font-size:10.5px;fill:var(--ink-3)}
+.svg-val{font-family:var(--mono);font-size:11.5px;font-weight:500;fill:var(--ink)}
+.svg-val2{font-family:var(--type);font-size:11.5px;fill:var(--ink-2)}
+.gl{stroke:var(--faint);stroke-width:1}
+.base{stroke:var(--ink);stroke-width:1}
+.bar-grow{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.hbar-grow{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .bar-grow,.in .hbar-grow{transform:none}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1)}
+.in .draw{stroke-dashoffset:0}
+.fade-late{opacity:0;transition:opacity .8s 1.1s}
+.in .fade-late{opacity:1}
+.hit{fill:transparent}
+#tip{position:fixed;z-index:98;pointer-events:none;background:var(--black);color:#fff;font-family:var(--mono);font-size:11px;line-height:1.5;padding:6px 9px;transform:translate(-50%,calc(-100% - 16px));opacity:0;transition:opacity .15s;white-space:nowrap}
+#tip.on{opacity:1}
+#tip b{font-weight:500;color:var(--sig)}
+#tip .tk{color:#a9a8a0}
+details.tbl{margin-top:14px}
+details.tbl summary{list-style:none;display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border:1px solid var(--ink);padding:6px 10px;cursor:pointer}
+details.tbl summary::-webkit-details-marker{display:none}
+details.tbl summary:hover{background:var(--sig);color:#121211;border-color:var(--sig)}
+details.tbl[open] summary{background:var(--ink);color:var(--paper)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-family:var(--mono);font-size:11.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--faint)}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--grot);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--ink-3);border-bottom:1px solid var(--ink)}
+
+/* ── 02 pipeline ── */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:6px 0 0}
+.pipe .fr{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.pipe .fr:hover{transform:translateY(-4px);background:var(--plane)}
+.pipe .fr+.fr::before{content:"→";position:absolute;left:-19px;top:40%;color:var(--iron);font-size:18px;font-weight:300}
+.pipe h5{font-weight:500;font-size:17px;margin:0 0 4px}
+.pipe .file{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);word-break:break-all;border-bottom:1px solid var(--faint);padding-bottom:8px;margin-bottom:8px}
+.pipe ul{list-style:none;margin:0;padding:0;font-family:var(--type);font-size:12.5px;line-height:1.4;color:var(--ink)}
+.pipe li{padding:2px 0 2px 14px;position:relative}
+.pipe li::before{content:"–";position:absolute;left:0;color:var(--ink-3)}
+.pipe .ld{position:absolute;top:13px;right:34px;width:7px;height:7px;border-radius:50%;background:var(--sig);box-shadow:0 0 8px var(--sig);animation:blink 2.4s infinite}
+@keyframes blink{50%{opacity:.35}}
+.flowrule{height:1px;margin:30px 0 0;background:repeating-linear-gradient(90deg,var(--ink) 0 4px,transparent 4px 10px);background-size:20px 1px;animation:flowr 1.4s linear infinite}
+@keyframes flowr{to{background-position:20px 0}}
+@media (max-width:960px){.pipe{grid-template-columns:1fr 1fr}.pipe .fr+.fr::before{display:none}}
+@media (max-width:560px){.pipe{grid-template-columns:1fr}}
+.inst{border:1px solid var(--ink)}
+.inst .row{display:grid;grid-template-columns:110px minmax(0,1fr) 120px;border-top:1px solid var(--ink)}
+.inst .row:first-child{border-top:0}
+.inst .row>div{padding:12px 14px;border-left:1px solid var(--ink);font-size:13px}
+.inst .row>div:first-child{border-left:0;font-weight:500;font-size:15px}
+.inst .row .acc{font-family:var(--type);font-size:12.5px;color:var(--ink-2)}
+.inst .row .stt{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;display:flex;align-items:center}
+.inst .ldot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px;flex:none}
+.inst .ldot.on{background:var(--sig);box-shadow:0 0 8px var(--sig);animation:blink 2.4s infinite}
+.inst .ldot.off{background:transparent;box-shadow:inset 0 0 0 1px var(--ink-3)}
+.scr{background:#111110;color:#cfcec6;font-family:var(--mono);font-size:11.5px;line-height:1.7;overflow:hidden;position:relative}
+.scr .tb{display:flex;gap:5px;align-items:center;padding:6px 8px;border-bottom:1px solid #2a2a27;background:#1d1d1b;font-size:9.5px;color:#8a8982}
+.scr .tb i{width:7px;height:7px;border-radius:50%;background:#4a4a46;display:inline-block}
+.scr .bd{padding:12px 14px;white-space:pre;overflow-x:auto}
+.scr b{color:#fff;font-weight:500}
+.scr em{font-style:normal;color:#7a7973}
+.scr .ok{color:#D4E030;animation:blink 1.2s steps(1) infinite}
+
+/* ── 03 campaña (stone) ── */
+.big{font-weight:300;font-size:clamp(64px,11vw,168px);line-height:.85;letter-spacing:-.05em;margin:18px 0 10px;font-variant-numeric:tabular-nums}
+.big small{font-size:.32em;letter-spacing:-.01em;margin-left:.1em}
+.pre4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:30px 0 0}
+.pre4 .n{font-family:var(--mono);font-size:clamp(24px,2.6vw,34px);font-weight:300;display:block;border-bottom:1px solid var(--ink);padding-bottom:6px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.pre4 .n small{font-size:.5em;margin-left:3px}
+.pre4 span{font-family:var(--type);font-size:12.5px;color:var(--ink-2)}
+@media (max-width:760px){.pre4{grid-template-columns:1fr 1fr}}
+
+/* ── 04 precio ── */
+.ratio{font-weight:300;font-size:clamp(34px,4vw,56px);letter-spacing:-.03em;line-height:.95;margin:16px 0 8px;font-variant-numeric:tabular-nums}
+.ratio small{font-family:var(--mono);font-size:.26em;letter-spacing:0;color:var(--ink-3);margin-left:6px}
+.side{display:grid;gap:18px;align-content:start}
+
+/* ── 05 matriz ── */
+.heat{display:grid;grid-template-columns:96px repeat(4,1fr);gap:3px;font-variant-numeric:tabular-nums}
+.heat .hd{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);text-align:center;padding:2px 0 8px}
+.heat .rl{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);display:flex;align-items:center}
+.heat .cell{position:relative;height:46px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;transition:transform .25s,opacity .3s,outline-color .2s;opacity:0;transform:scale(.86);outline:2px solid transparent;outline-offset:1px}
+.in .heat .cell{opacity:1;transform:none}
+.heat .cell:hover{outline-color:var(--sig);z-index:2}
+.heat.hovering .cell:not(.hl){opacity:.3}
+.heat .cell sup{position:absolute;top:3px;right:6px;font-size:9px}
+.ramp{height:8px;margin:16px 0 4px;box-shadow:inset 0 0 0 1px var(--ink)}
+.rampl{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.cmp .row{display:grid;grid-template-columns:90px 1fr 50px;align-items:center;gap:10px;margin:10px 0;font-size:13px}
+.cmp .track{height:12px;border-left:1px solid var(--ink);position:relative}
+.cmp .fill{position:absolute;left:0;top:2px;bottom:2px;background:var(--ink);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.cmp .row.m .fill{background:var(--sig-2);box-shadow:inset 0 0 0 1px var(--ink)}
+.in .cmp .fill{width:var(--w)}
+
+/* ── 07 cuidados ── */
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;border-top:1px solid var(--ink);padding-top:22px}
+.cols3 h4{font-weight:500;font-size:18px;text-transform:uppercase;letter-spacing:.01em;margin:12px 0 12px;line-height:1.2}
+.cols3 .f{font-family:var(--type);font-size:13px;line-height:1.45;color:var(--ink)}
+.cols3 .act{font-family:var(--type);font-size:13px;margin-top:14px;padding-top:12px;border-top:1px solid var(--faint)}
+.cols3 .act::before{content:"→ ";color:var(--iron)}
+.stat{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.stat .sq{width:11px;height:11px;border:2px solid var(--red)}
+.stat.crit{color:var(--red)}
+.stat.warn{color:var(--iron)}
+.stat .ci{width:11px;height:11px;border-radius:50%;border:2px solid var(--iron)}
+.glos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 26px;margin-top:44px;padding-top:18px;border-top:1px solid var(--ink)}
+.glos div{font-family:var(--type);font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+.glos b{display:block;font-family:var(--grot);font-weight:600;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+@media (max-width:960px){.cols3{grid-template-columns:1fr}.glos{grid-template-columns:1fr 1fr}}
+
+/* ── 08 ficha ── */
+.ficha{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px}
+.dl{margin:0}
+.dl>div{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;padding:8px 0;align-items:baseline}
+.dl dt{font-weight:500;font-size:13px;display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.dl dt::after{content:"";flex:1;border-bottom:1px dotted var(--ink-2);min-width:20px;transform:translateY(-3px)}
+.dl dd{margin:0;font-family:var(--mono);font-size:12px;word-break:break-all;grid-column:1/-1;padding-left:18px;color:var(--ink)}
+.dl dd small{display:block;color:var(--ink-3);font-size:10.5px}
+@media (max-width:860px){.ficha{grid-template-columns:1fr}}
+
+footer.col{background:var(--black);color:var(--on-black);padding:90px 28px 170px}
+footer.col .in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+footer.col h3{font-weight:300;font-size:clamp(26px,3.6vw,52px);line-height:1;letter-spacing:-.03em;margin:0;max-width:20ch}
+footer.col p{font-family:var(--type);font-size:12px;color:var(--on-black-3);margin:0;text-align:right}
+
+/* ── audio · cinta de lectura ── */
+#dock{position:fixed;left:50%;bottom:50px;transform:translate(-50%,0);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s;outline:1px solid #2e2e2b;z-index:85;width:min(660px,calc(100% - 28px));background:var(--black);color:var(--on-black);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 14px 10px 10px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+#play{width:38px;height:38px;border:1px solid #E7E6E1;display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s}
+#play:hover{background:var(--sig);border-color:var(--sig);color:#121211}
+#play svg{width:14px;height:14px}
+#dock .l1{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px}
+#dock .l1 .cap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dock .l1 .mono{font-size:10.5px;color:var(--on-black-3);white-space:nowrap}
+#scrub{position:relative;height:9px;cursor:pointer;border-left:1px solid #E7E6E1}
+#scrub::before{content:"";position:absolute;left:0;right:0;top:4px;border-top:1px solid #3a3a37}
+#fillp{position:absolute;left:0;top:2px;height:5px;width:0;background:var(--sig)}
+#scrub .tk2{position:absolute;top:0;width:1px;height:9px;background:#7A7973}
+#follow{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;border:1px solid #444;padding:7px 10px;color:var(--on-black-3);transition:color .2s,border-color .2s}
+#follow.on{color:var(--sig);border-color:var(--sig)}
+#follow::before{content:"○ "}
+#follow.on::before{content:"● "}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px}
+.eq i{width:2px;background:currentColor;height:30%;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.4s}.eq i:nth-child(3){animation-delay:-.7s}
+body.paused .eq i{animation-play-state:paused}
+@keyframes eq{50%{height:100%}}
+#dock.hide{transform:translate(-50%,24px);opacity:0;pointer-events:none}
+@media (max-width:600px){#dock{bottom:46px}#follow{display:none}}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}.sp .w span{transform:none}}
+</style>
+</head>
+<body class="paused">
+<div id="grain"></div>
+<div id="bar"></div>
+<div id="segs"></div>
+<div id="cur" aria-hidden="true"><b></b><i></i></div>
+<div id="grid" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="tip" aria-hidden="true"></div>
+
+<div class="run top">
+  <div class="cap b">CDC Analytics<br>Lectura de<br>repositorio</div>
+  <div class="cap c">Vol. 01<br>23/12/26</div>
+  <div class="r"><button id="runaud" class="cap">▶ <span class="w">Audio </span>2:01</button><button id="theme" class="cap" aria-label="Cambiar tema">◐ Tema</button><button id="openidx" class="cap">Índice ↗</button></div>
+</div>
+<div class="run bot">
+  <div class="cap b">Página<br>(<span id="pg">00</span>/08)</div>
+  <div class="cap c" id="ptitle">Portada</div>
+  <div class="r"><button id="openhelp" class="cap">? Teclas</button><span class="cap b">kenarab × CDC</span></div>
+</div>
+
+<div id="idx" aria-hidden="true"><button class="x" id="closeidx">Cerrar ✕</button><ol id="idxl"></ol></div>
+<div id="help" aria-hidden="true"><b>Espacio</b><span>reproducir / pausar el audio</span><b>← →</b><span>sección anterior / siguiente</span><b>I</b><span>índice</span><b>T</b><span>tema claro / oscuro</span><b>F</b><span>seguir el audio con la página</span><b>G</b><span>grilla de 12 columnas</span><b>?</b><span>esta ayuda</span><b>Esc</b><span>cerrar</span></div>
+
+<!-- ═══ 00 PORTADA ═══ -->
+<section class="hero" id="s0" data-title="Portada" data-n="00">
+  <div class="ph">
+    <svg class="rock" preserveAspectRatio="xMidYMid slice" viewBox="0 0 900 1000" aria-hidden="true">
+      <filter id="rockf" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="6" seed="7" result="t"/>
+        <feDiffuseLighting in="t" lighting-color="#fff" surfaceScale="4.6" diffuseConstant="1.05"><feDistantLight azimuth="230" elevation="34"/></feDiffuseLighting>
+        <feColorMatrix type="saturate" values="0"/>
+        <feComponentTransfer><feFuncR type="gamma" exponent="1.9" amplitude="1.0"/><feFuncG type="gamma" exponent="1.9" amplitude="1.0"/><feFuncB type="gamma" exponent="1.9" amplitude="1.0"/></feComponentTransfer>
+      </filter>
+      <rect width="900" height="1000" filter="url(#rockf)"/>
+    </svg>
+    <div class="paren">CDC quiere decir Campo del Cielo. Desde 2018, este repositorio mide cuánto se pide por los meteoritos de Campo del Cielo que se ofrecen en eBay.</div>
+    <span class="arrow">→</span>
+    <div class="code">00</div>
+    <div class="lab">Fig. 00 · textura</div>
+  </div>
+  <div class="tx">
+    <div class="meta cap"><span>Lectura<b>v1.0</b></span><span>Fecha<b>23·12·2026</b></span><span>Repositorio<b>privado</b></span></div>
+    <h1>Qué hay en <em>cdc&#8209;analytics</em></h1>
+    <p style="max-width:46ch">Un pipeline que busca las publicaciones en eBay, lee el peso del título, pasa los precios a dólares y calcula cuánto cuesta el gramo. Desde diciembre de 2026 suma Etsy, Amazon, Catawiki y Heritage.</p>
+    <div class="facts-row"><span class="r">R · 164 KB</span><span class="py">Python · 15 KB</span><span>119 commits</span><span>2018 → 2026</span><span>A. Baranek · L. Belén</span></div>
+    <ol class="toc" id="toc"></ol>
+    <div class="seal"><span class="cap">HEAD · main · 21·12·2026</span><span class="hx">91a83298a2dee50a4d2ddddb 8d99ea2192310fd6</span></div>
+  </div>
+</section>
+<div class="tick" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<!-- ═══ 01 QUÉ ES ═══ -->
+<section class="sec" id="s1" data-title="Qué es" data-n="01">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">01.A</div><h2>Un pipeline que mide el mercado de Campo del Cielo</h2><div class="mt cap"><span>Fig. 01<br>Resumen · historia</span><button class="seek" data-ch="0"><span class="eq"><i></i><i></i><i></i></span>▶ 0:00 · audio</button></div></header>
+    <div class="facts" data-r>
+      <div><h4><span class="an">1</span>Qué hace</h4><div class="f">Baja publicaciones de eBay (y ahora de otros sitios), las limpia en R y deja CSV, gráficos y un catálogo local.</div></div>
+      <div><h4><span class="an">2</span>Qué encontró</h4><div class="f">El gramo mediano pasó de US$0,78 a US$1,00 entre 2019 y 2021 y quedó quieto. Lo chico es lo más caro por gramo.</div></div>
+      <div><h4><span class="an">3</span>Qué cuidar</h4><div class="f">Hay temas de seguridad para revisar con el autor, las fuentes nuevas nunca corrieron y los totales en dólares engañan.</div></div>
+    </div>
+    <div class="g-7-5" style="margin-top:50px">
+      <div class="fr" data-r data-cur="Fig. 01.1 · leer"><span class="fl">Historia · commits por año</span><i class="fn">01.1</i>
+        <div id="chart-commits" style="margin-top:8px"></div>
+        <details class="tbl"><summary>Ver tabla</summary><table id="tbl-commits"></table></details>
+      </div>
+      <div class="fr" data-r data-cur="Fig. 01.2 · leer"><span class="fl">Anatomía · líneas por parte</span><i class="fn">01.2</i>
+        <h3 class="fig-h">Casi la mitad del código son los cuadernos de cada campaña</h3>
+        <div class="legend" id="leg-anat"></div>
+        <div id="chart-anat"></div>
+        <p class="note" style="margin-top:16px">Total ≈ 8.300 líneas. Ocho cuadernos R, uno por campaña (2018-04 → 2024-07), repiten casi el mismo código; desde 2026 hay un runner no interactivo (<code>ebay_processing_run.R</code>) que los reemplaza.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 02 CÓMO FUNCIONA ═══ -->
+<section class="sec" id="s2" data-title="Cómo funciona" data-n="02" style="padding-top:60px">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">02.B</div><h2>Tres pasos de punta a punta, más dos salidas</h2><div class="mt cap"><span>Fig. 02<br>Cadena de proceso</span><button class="seek" data-ch="1"><span class="eq"><i></i><i></i><i></i></span>▶ 0:19 · audio</button></div></header>
+    <div class="mgw"><p class="lede1" data-r>Python habla con las APIs; R cura y resume. Los datos viven en un Dropbox compartido por campaña, nunca en git.</p><aside class="mg" data-r>Cada paso tiene su comando en el README: buscar, detallar, curar. El paso 2 es reanudable: si llega al tope diario de eBay, sigue al día siguiente.</aside></div>
+    <div class="pipe" data-r>
+      <div class="fr"><span class="fl">1 · Buscar</span><i class="fn">py</i><span class="ld"></span>
+        <h5>Search</h5><div class="file">ebay_browse_search.py</div>
+        <ul><li>“campo del cielo” en el título</li><li>16 marketplaces, Browse API</li><li>~160 llamadas, ~3 min</li><li>deduplica entre mercados</li></ul></div>
+      <div class="fr"><span class="fl">2 · Detallar</span><i class="fn">py</i><span class="ld" style="animation-delay:.5s"></span>
+        <h5>Details</h5><div class="file">ebay_item_details.py</div>
+        <ul><li>1 llamada por ítem (~1 s)</li><li>caché por <code>itemId</code></li><li>reanudable; tope 4.500/día</li></ul></div>
+      <div class="fr"><span class="fl">3 · Curar</span><i class="fn">R</i><span class="ld" style="animation-delay:1s"></span>
+        <h5>Curate</h5><div class="file">cdc-scrape-lib.R</div>
+        <ul><li><code>parseWeights</code>: g · kg · lb</li><li>USD con tipos de cambio del propio dato</li><li><code>classifyProduct</code>: meteorito · moneda · otro</li></ul></div>
+      <div class="fr"><span class="fl">4 · Resumir</span><i class="fn">R</i><span class="ld" style="animation-delay:1.5s"></span>
+        <h5>Aggregates</h5><div class="file">*_curated.csv · *_agg.csv</div>
+        <ul><li>una fila por ítem</li><li>agregados por vendedor</li><li>gráficos ggplot (PNG)</li></ul></div>
+      <div class="fr"><span class="fl">5 · Mirar</span><i class="fn">py</i><span class="ld" style="animation-delay:2s"></span>
+        <h5>Catálogo</h5><div class="file">build_catalog_site.py</div>
+        <ul><li>sitio offline en <code>site/</code></li><li>US$/g, escala, origen</li><li>seguimiento entre campañas</li></ul></div>
+    </div>
+    <div class="flowrule" aria-hidden="true"></div>
+    <div class="g-7-5" style="margin-top:50px">
+      <div data-r>
+        <h3 class="fig-h">eBay corre; las otras cuatro fuentes están escritas pero nunca se ejecutaron</h3>
+        <div class="inst" id="sources" style="margin-top:14px"></div>
+        <p class="note" style="margin-top:14px">Todas escriben <code>listings_&lt;fuente&gt;_AAAAMMDD.json</code> con los mismos campos (precio, moneda, priceUSD, vendedor, país, categoría, tipo de venta…). <b style="color:var(--ink)">Mercado Libre queda afuera</b>: en Argentina la venta de meteoritos es ilegal.</p>
+      </div>
+      <div data-r>
+        <h3 class="fig-h">Mapa del repo: dónde está cada cosa</h3>
+        <div class="scr" style="margin-top:14px"><div class="tb"><i></i><i></i><i></i><span style="margin-left:6px">kenarab/cdc-analytics — tree</span></div>
+<div class="bd"><b>R/</b>                      <em>paquete cdcanalytics 0.2.0</em>
+├─ cdc-scrape-lib.R      <em>parseo, pesos, clases</em>
+├─ cdc-lib.R · cdc-viz.R <em>utilidades, gráficos</em>
+├─ <b>analytics/</b>
+│  ├─ ebay_processing_run.R      <em>runner</em>
+│  ├─ listings_processing_run.R  <em>multi-fuente</em>
+│  └─ ebay_processing_2018…2024  <em>8 cuadernos</em>
+└─ draft/                <em>borradores</em>
+<b>py/cdc-analytics/analytics/</b>
+├─ ebay_browse_search.py · ebay_item_details.py
+├─ etsy · amazon · auction_scrape.py
+├─ listings_common.py    <em>esquema común</em>
+└─ build_catalog_site.py
+<b>docs/</b>insights-2019-2023.md  <b>site/</b>index.html <span class="ok">▌</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 CAMPAÑA 2026 ═══ -->
+<section class="sec stone" id="s3" data-title="La campaña de diciembre de 2026" data-n="03">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">03.C</div><h2>La campaña de diciembre de 2026</h2><div class="mt cap"><span>Fig. 03<br>Corrida 18·12·2026</span><button class="seek" data-ch="2"><span class="eq"><i></i><i></i><i></i></span>▶ 0:48 · audio</button></div></header>
+    <div class="mgw"><p class="lede1" data-r>Primera corrida con la Browse API (eBay apagó las APIs viejas en 2025), el 18·12·2026. Cifras del registro de campañas del README, solo para lo clasificado como meteorito.</p></div>
+    <div class="g-7-5">
+      <div data-r>
+        <div class="cap">Oferta total publicada</div>
+        <div class="big"><span data-count="1.84" data-dec="2" data-prefix="US$ ">US$ 0</span><small>M</small></div>
+        <p class="note" style="color:var(--ink-2)">Precio de lista, no de venta. Sumando todo (monedas y “otros” incluidos): 3.457 ítems y US$ 1,91 M.</p>
+        <div class="pre4">
+          <div><span class="n" data-count="3288">0</span><span>meteoritos</span></div>
+          <div><span class="n" data-count="608">0</span><span>vendedores</span></div>
+          <div><span class="n" data-count="2328">0</span><span>con peso · 71 %</span></div>
+          <div><span class="n"><b style="font-weight:300" data-count="1514">0</b><small>kg</small></span><span>peso en oferta</span></div>
+        </div>
+      </div>
+      <div class="fr" data-r data-cur="Fig. 03.1 · leer"><span class="fl">Embudo de la corrida</span><i class="fn">03.1</i>
+        <h3 class="fig-h">De 29.961 resultados a 2.328 piezas con peso: casi todo era repetido</h3>
+        <div id="chart-funnel" style="margin-top:12px"></div>
+        <p class="note" style="margin-top:10px;color:var(--ink-2)">Una misma publicación aparece en muchos mercados: se guarda una sola vez, en su mercado de origen. 157 llamadas de búsqueda + 3.457 de detalle.</p>
+      </div>
+    </div>
+    <div class="fr" data-r data-cur="Fig. 03.2 · leer" style="margin-top:22px"><span class="fl">Clasificación</span><i class="fn">03.2</i>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+        <h3 class="fig-h">El filtro por categoría no alcanza: el clasificador también lee el título</h3>
+        <span class="note" style="color:var(--ink-2)">~16 % de los meteoritos reales está en otras categorías (<i>Heilsteine</i>, <i>Display Specimens</i>)</span>
+      </div>
+      <div class="legend" id="leg-class"></div>
+      <div id="chart-class"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 PRECIO ═══ -->
+<section class="sec" id="s4" data-title="Precio por gramo" data-n="04">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">04.C</div><h2>El precio por gramo subió 28 % y se estancó</h2><div class="mt cap"><span>Fig. 04<br>Mediana · P25–P75</span><button class="seek" data-ch="3"><span class="eq"><i></i><i></i><i></i></span>▶ 1:04 · audio</button></div></header>
+    <div class="mgw"><p class="lede1" data-r>Mediana de US$/g de las publicaciones en dólares con peso legible, en cuatro campañas (<code>docs/insights-2019-2023.md</code>). La banda es el rango medio, del percentil 25 al 75.</p></div>
+    <div class="g-7-5">
+      <div class="fr" data-r data-cur="Fig. 04.1 · leer"><span class="fl">US$ por gramo · 2019 → 2023</span><i class="fn">04.1</i>
+        <div class="legend"><span><i style="background:var(--ink)"></i>mediana US$/g</span><span><i style="background:color-mix(in oklab,var(--iron) 30%,transparent)"></i>rango P25–P75</span></div>
+        <div id="chart-line"></div>
+        <details class="tbl"><summary>Ver tabla</summary><table id="tbl-camp"></table></details>
+      </div>
+      <div class="side">
+        <div data-r style="border-top:1px solid var(--ink);padding-top:12px"><div class="cap">Mediana 2019 → 2023</div><div class="ratio">0,78 → 1,00<small>US$/g</small></div><div class="note">Toda la suba ocurrió hasta 2021.</div></div>
+        <div data-r style="border-top:1px solid var(--ink);padding-top:12px"><div class="cap">Piso del mercado · P25</div><div class="ratio">0,50 → 0,77<small>US$/g</small></div><div class="note">Lo barato se encareció más que la mediana (+54 %).</div></div>
+        <div class="fr" data-r data-cur="Fig. 04.2 · leer"><span class="fl">Publicaciones por campaña</span><i class="fn">04.2</i><div id="chart-listings" style="margin-top:6px"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 TAMAÑO ═══ -->
+<section class="sec check" id="s5" data-title="Tamaño" data-n="05">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">05.C</div><h2>Lo chico es lo más caro por gramo</h2><div class="mt cap"><span>Fig. 05<br>Matriz peso × campaña</span><button class="seek" data-ch="4"><span class="eq"><i></i><i></i><i></i></span>▶ 1:17 · audio</button></div></header>
+    <div class="g-7-5">
+      <div class="fr paperbg" data-r data-cur="Fig. 05.1 · cruzar"><span class="fl">Mediana US$/g por tramo de peso</span><i class="fn">05.1</i>
+        <p class="note" style="margin:0 0 12px">Pasá el cursor por una celda para ver fila y columna.</p>
+        <div class="heat" id="heat"></div>
+        <div class="ramp" id="ramp"></div>
+        <div class="rampl"><span>0,28 US$/g</span><span>escala log</span><span>2,34 US$/g</span></div>
+        <p class="note" style="margin-top:10px">* &gt;5 kg en 2023: solo 12 piezas; la cifra es poco firme.</p>
+      </div>
+      <div class="fr paperbg" data-r><span class="fl">2023 · fragmento vs. pieza grande</span><i class="fn">05.2</i>
+        <div class="big" style="font-size:clamp(64px,8vw,120px)"><span data-count="3.9" data-dec="1">0</span>×</div>
+        <p style="margin-top:4px">más caro por gramo un fragmento de menos de 10 g que una pieza de 1 a 5 kg.</p>
+        <div class="cmp">
+          <div class="row m"><span>&lt; 10 g</span><div class="track"><div class="fill" style="--w:100%"></div></div><span class="mono">2,34</span></div>
+          <div class="row"><span>10–50 g</span><div class="track"><div class="fill" style="--w:51.3%"></div></div><span class="mono">1,20</span></div>
+          <div class="row"><span>1–5 kg</span><div class="track"><div class="fill" style="--w:25.6%"></div></div><span class="mono">0,60</span></div>
+        </div>
+        <p class="note" style="margin-top:12px">Los fragmentos de menos de 50 g son los que más subieron: entre +20 % y +52 % de 2019 a 2023.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 MERCADO ═══ -->
+<section class="sec black" id="s6" data-title="Quién vende" data-n="06">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">06.C</div><h2>Quién vende, y cuánto dura una publicación</h2><div class="mt cap"><span>Fig. 06<br>Origen · permanencia</span><button class="seek" data-ch="5"><span class="eq"><i></i><i></i><i></i></span>▶ 1:28 · audio</button></div></header>
+    <div class="mgw"><p class="lede1" data-r>Estados Unidos sigue al frente, pero el mercado se abre. Y muchas publicaciones viven años sin cambiar de precio.</p></div>
+    <div class="g-7-5">
+      <div class="fr" data-r data-cur="Fig. 06.1 · leer"><span class="fl">País del vendedor · % de publicaciones</span><i class="fn">06.1</i>
+        <div class="legend" id="leg-country" style="margin-top:6px"></div>
+        <div id="chart-country"></div>
+        <p class="note" style="margin-top:12px;color:var(--ink-2)">“Otros” en 2023 incluye Australia (4 %) y Reino Unido (2 %). Publicaciones en dólares: de 99 % a 90 %. India ofrece más barato (mediana ≈ US$14 contra US$26 en EE. UU., 2023).</p>
+      </div>
+      <div class="fr" data-r data-cur="Fig. 06.2 · leer"><span class="fl">759 publicaciones repetidas</span><i class="fn">06.2</i>
+        <p class="note" style="margin:0 0 4px;color:var(--ink-2)">con precio en dólares en ambas puntas</p>
+        <div style="display:flex;gap:22px;align-items:center;margin-top:10px;flex-wrap:wrap">
+          <div id="chart-donut" style="width:180px"></div>
+          <div class="legend" id="leg-donut" style="flex-direction:column;gap:10px;margin:0;align-items:flex-start"></div>
+        </div>
+        <p class="note" style="margin-top:16px;color:var(--ink-2)">Son, casi seguro, publicaciones a precio fijo que se renuevan solas y no se venden. <b style="color:var(--ink)">Cantidad de publicaciones no es oferta real</b>, y un precio que dura años no es precio de venta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 CUIDADOS ═══ -->
+<section class="sec" id="s7" data-title="Lo que hay que cuidar" data-n="07">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">07.D</div><h2>Lo que hay que cuidar</h2><div class="mt cap"><span>Fig. 07<br>Riesgos · límites</span><button class="seek" data-ch="6"><span class="eq"><i></i><i></i><i></i></span>▶ 1:42 · audio</button></div></header>
+    <div class="mgw"><p class="lede1" data-r>Riesgos del repo y límites de los datos, de lo más urgente a lo menos.</p></div>
+    <div class="cols3" data-r>
+      <div><span class="stat crit"><span class="sq"></span>Crítico</span>
+  <h4>Seguridad del repositorio</h4>
+        <div class="f">Hay puntos de seguridad del repo para revisar. Por ser un repositorio privado, el detalle se comparte directamente con su autor y no en esta página.</div>
+        <div class="act">revisarlo en privado con el autor</div></div></div>
+      <div><span class="stat warn"><span class="ci"></span>Advertencia</span>
+        <h4>Cuatro fuentes sin probar</h4>
+        <div class="f">Etsy, Amazon, Catawiki y Heritage están escritas pero nunca corrieron. Los patrones de URL de las subastas no están verificados, y esos sitios restringen el acceso automático (el scraper respeta robots.txt y espera 8–20 s).</div>
+        <div class="act">primera corrida con <code>--budget 5 --save-pages</code></div></div>
+      <div><span class="stat warn"><span class="ci"></span>Advertencia</span>
+        <h4>El total en dólares engaña</h4>
+        <div class="f">Unos pocos precios absurdos dominan la suma: una publicación de US$490.000 sin peso en 2020, dos de US$100.000 en 2023. Además, son precios de lista, no de venta.</div>
+        <div class="act">comparar campañas por medianas y US$/g</div></div>
+    </div>
+    <div class="glos" data-r>
+      <div><b><span data-count="149">0</span> pesos mal leídos</b>“384 GM … .84 POUNDS” se leía como 84 libras. Corregido: si mín. y máx. difieren más de 5×, se usa el menor.</div>
+      <div><b>Vendedores vacíos</b>En las campañas 2019–2023 no hay vendedor ni tipo de publicación: no se puede medir concentración.</div>
+      <div><b>Zip duplicado</b>El zip de 2023 trae una copia de 2023 con el nombre de 2021. El 2021 válido está en otra carpeta.</div>
+      <div><b>No comparable 1:1</b>Hasta 2024 la búsqueda también leía la descripción; Browse solo busca en el título.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 FICHA ═══ -->
+<section class="sec stone" id="s8" data-title="Ficha técnica" data-n="08">
+  <div class="wrap">
+    <header class="sh" data-r><div class="code">08.D</div><h2>Cómo se hizo esta lectura</h2><div class="mt cap"><span>Ficha<br>técnica</span></div></header>
+    <div class="ficha">
+      <dl class="dl" data-r>
+        <div><dt>Repositorio</dt><dd>kenarab/cdc-analytics<small>privado · sin licencia declarada</small></dd></div>
+        <div><dt>Rama · HEAD</dt><dd>main · 91a83298a2dee50a4d2ddddb8d99ea2192310fd6<small>último push 21·12·2026</small></dd></div>
+        <div><dt>Lenguajes</dt><dd>R 164 KB · Python 15 KB · Shell 85 B</dd></div>
+        <div><dt>Paquete R</dt><dd>cdcanalytics 0.2.0<small>R6 · lgr · jsonlite · readr · stringr · ggplot2</small></dd></div>
+        <div><dt>Commits</dt><dd>119 · 2018-03 → 2026-12</dd></div>
+        <div><dt>Autores</dt><dd>Alejandro Baranek · Leonardo Belén</dd></div>
+        <div><dt>Datos</dt><dd>Dropbox compartido por campaña<small>fuera de git: no se recalcularon</small></dd></div>
+      </dl>
+      <div data-r>
+        <p style="color:var(--ink)">Lectura del código de <code>kenarab/cdc-analytics</code> (rama <code>main</code>, último push 21·12·2026), sin ejecutar nada.</p>
+        <p>Las cifras de mercado vienen del registro de campañas del <code>README.md</code> y de <code>docs/insights-2019-2023.md</code>; no se recalcularon porque los datos viven en Dropbox, fuera del repo. Líneas de código y commits: conteo propio sobre el clon.</p>
+        <p>Audio: voz sintética (macOS, Paulina), 2:01.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="col"><div class="in"><h3>Campo del Cielo, medido en eBay desde 2018</h3><p>kenarab/cdc-analytics<br>Lectura de repositorio · v1.0<br>diciembre 2026</p></div></footer>
+
+<!-- audio -->
+<div id="dock" class="hide" role="region" aria-label="Audio del documento">
+  <button id="play" aria-label="Reproducir"><svg viewBox="0 0 24 24" id="icon"><path d="M6 4v16l14-8z" fill="currentColor"/></svg></button>
+  <div><div class="l1"><span class="cap" id="chap">Escuchá el documento · 2 min</span><span class="mono" id="time">0:00 / 2:01</span></div><div id="scrub"><div id="fillp"></div></div></div>
+  <button id="follow" class="on">Seguir</button>
+</div>
+<audio id="audio" src="cdc-analytics-explicacion.m4a" preload="metadata"></audio>
+
+<script>
+(function(){
+'use strict';
+var root=document.documentElement,$=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var NS='http://www.w3.org/2000/svg';
+var nf=function(v,d){d=d||0;return new Intl.NumberFormat('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d}).format(v)};
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function svgRoot(host,w,h){return el('svg',{viewBox:'0 0 '+w+' '+h,width:'100%',preserveAspectRatio:'xMidYMid meet'},host)}
+function hatch(s,id){var d=el('defs',{},s),p=el('pattern',{id:id,width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);el('rect',{width:5,height:5,style:'fill:var(--ring,var(--paper))'},p);el('line',{x1:0,y1:0,x2:0,y2:5,style:'stroke:var(--ink-3)','stroke-width':2.2},p);return 'url(#'+id+')'}
+function legend(host,items){host.innerHTML=items.map(function(r){return '<span><i class="'+(r[2]||'')+'" style="'+(r[2]?'':'background:'+r[0])+'"></i>'+r[1]+'</span>'}).join('')}
+function delay(n,ms){n.style.transitionDelay=ms+'ms';return n}
+
+/* tooltip */
+var tip=$('#tip');
+function showTip(e,h){tip.innerHTML=h;tip.classList.add('on');moveTip(e)}
+function moveTip(e){tip.style.left=e.clientX+'px';tip.style.top=e.clientY+'px'}
+function hideTip(){tip.classList.remove('on')}
+function bindTip(n,h){n.addEventListener('mouseenter',function(e){showTip(e,h)});n.addEventListener('mousemove',moveTip);n.addEventListener('mouseleave',hideTip)}
+
+/* tema */
+try{var th=localStorage.getItem('cdc-theme');if(th)root.setAttribute('data-theme',th)}catch(e){}
+$('#theme').onclick=function(){var d=root.getAttribute('data-theme')==='dark'||(!root.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=d?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('cdc-theme',n)}catch(e){}};
+
+/* índice + página */
+var secs=$$('[data-n]'),toc=$('#toc'),idxl=$('#idxl');
+secs.forEach(function(s){if(s.dataset.n==='00')return;
+  toc.insertAdjacentHTML('beforeend','<li><a href="#'+s.id+'"><span>'+s.dataset.n+'</span>'+s.dataset.title+'</a></li>');
+  idxl.insertAdjacentHTML('beforeend','<li><a href="#'+s.id+'" data-n="'+s.dataset.n+'"><span>'+s.dataset.n+'</span>'+s.dataset.title+'</a></li>')});
+function idx(on){$('#idx').classList.toggle('on',on);$('#idx').setAttribute('aria-hidden',!on)}
+$('#openidx').onclick=function(){idx(true)};$('#closeidx').onclick=function(){idx(false)};
+$$('#idxl a').forEach(function(a){a.addEventListener('click',function(){idx(false)})});
+var hlp=$('#help');function helpOn(on){if(on===undefined)on=!hlp.classList.contains('on');hlp.classList.toggle('on',on);hlp.setAttribute('aria-hidden',!on)}
+$('#openhelp').onclick=function(){helpOn()};
+function curSec(){var c=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<innerHeight*.4)c=i});return c}
+function goSec(d){var i=Math.max(0,Math.min(secs.length-1,curSec()+d));secs[i].scrollIntoView({behavior:reduce?'auto':'smooth'})}
+var pg=$('#pg'),pt=$('#ptitle'),bar=$('#bar'),foot=$('footer.col');
+function onScroll(){
+  var h=root.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';
+  var cur=secs[0];secs.forEach(function(s){if(s.getBoundingClientRect().top<innerHeight*.4)cur=s});
+  function tone(n,y){var s=null;secs.forEach(function(x){var r=x.getBoundingClientRect();if(r.top<=y&&r.bottom>y)s=x});
+    var f=foot.getBoundingClientRect(),inFoot=f.top<=y&&f.bottom>y;
+    n.classList.toggle('blend',!!s&&s.id==='s0');n.classList.toggle('inv',inFoot||(!!s&&s.classList.contains('black')));n.classList.toggle('stone',!!s&&s.classList.contains('stone'))}
+  tone($('.run.top'),24);tone($('.run.bot'),innerHeight-24);
+  $('#dock').classList.toggle('hide',$('#audio').paused&&scrollY<innerHeight*.6);
+  if(pg.textContent!==cur.dataset.n){pg.textContent=cur.dataset.n;pt.textContent=cur.dataset.title;$$('#idxl a').forEach(function(a){a.classList.toggle('cur',a.dataset.n===cur.dataset.n)})}
+}
+
+/* aparición */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');
+  e.target.querySelectorAll('.donut-seg').forEach(function(a){a.setAttribute('stroke-dasharray',a.dataset.len)});io.unobserve(e.target)}})},{threshold:.12});
+
+/* ── 01 commits ── */
+(function(){
+  var d=[[2018,53],[2019,21],[2020,9],[2021,10],[2022,0],[2023,3],[2024,10],[2025,0],[2026,13]];
+  var notes={2018:'nace: Finding API + cuadernos R',2025:'eBay apaga Finding y Shopping API',2026:'Browse API, multi-fuente, catálogo'};
+  var W=640,H=220,L=30,B=26,T=26,R=8,s=svgRoot($('#chart-commits'),W,H),max=60,bw=(W-L-R)/d.length;
+  var y=function(v){return T+(H-T-B)*(1-v/max)};
+  [20,40,60].forEach(function(v){el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:'gl'},s);el('text',{x:L-8,y:y(v)+4,'text-anchor':'end',class:'svg-label'},s).textContent=v});
+  el('line',{x1:L,x2:W-R,y1:y(0),y2:y(0),class:'base'},s);
+  d.forEach(function(r,i){var yr=r[0],v=r[1],x=L+i*bw+bw*.24,w=bw*.52;
+    if(v>0)delay(el('rect',{x:x,y:y(v),width:w,height:y(0)-y(v),style:'fill:'+(yr===2026?'var(--iron)':'var(--ink)'),class:'bar-grow'},s),i*70);
+    else el('line',{x1:x,x2:x+w,y1:y(0)-4,y2:y(0)-4,style:'stroke:var(--ink-3)','stroke-dasharray':'2 3'},s);
+    el('text',{x:x+w/2,y:H-8,'text-anchor':'middle',class:'svg-label'},s).textContent=yr;
+    if(v===53||yr===2026)el('text',{x:x+w/2,y:y(v)-7,'text-anchor':'middle',class:'svg-val fade-late'},s).textContent=v;
+    bindTip(el('rect',{x:L+i*bw,y:T,width:bw,height:H-T-B,class:'hit'},s),'<b>'+yr+'</b> · '+v+' commits'+(notes[yr]?'<br><span class="tk">'+notes[yr]+'</span>':''))});
+  var x25=L+7*bw+bw/2;el('line',{x1:x25,x2:x25,y1:y(0)-8,y2:y(30),style:'stroke:var(--ink)'},s);
+  el('text',{x:x25,y:y(30)-16,'text-anchor':'middle',class:'svg-val2 fade-late'},s).textContent='2025: eBay apaga';
+  el('text',{x:x25,y:y(30)-3,'text-anchor':'middle',class:'svg-val2 fade-late'},s).textContent='las APIs viejas';
+  $('#tbl-commits').innerHTML='<tr><th>Año</th><th>Commits</th></tr>'+d.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('');
+})();
+
+/* ── 01 anatomía ── */
+(function(){
+  var W=540,H=62,s=svgRoot($('#chart-anat'),W,H),hp=hatch(s,'hA');
+  var d=[['Cuadernos R por campaña',3322,'var(--ink)'],['Python (fuentes, catálogo, tests)',2139,'var(--iron)'],['Librería R + runners',1222,'var(--c3)'],['Borradores R',300,'var(--c4)'],['Docs',265,hp]];
+  var tot=d.reduce(function(a,b){return a+b[1]},0);
+  legend($('#leg-anat'),d.map(function(r,i){return [r[2],r[0]+' · '+nf(r[1]),i===4?'hatch-sw':'']}));
+  var x=0;d.forEach(function(r,i){var w=r[1]/tot*W-(i<d.length-1?2:0);
+    var p=delay(el('rect',{x:x,y:6,width:w,height:30,style:'fill:'+r[2]+(i>=3?';stroke:var(--ink);stroke-width:1':''),class:'hbar-grow'},s),i*120);
+    bindTip(p,'<b>'+r[0]+'</b><br><span class="tk">'+nf(r[1])+' líneas · '+nf(r[1]/tot*100)+' %</span>');
+    if(w>60)el('text',{x:x,y:54,class:'svg-label fade-late'},s).textContent=nf(r[1]/tot*100)+' %';
+    x+=w+2});
+})();
+
+/* ── 02 fuentes ── */
+(function(){
+  var d=[['eBay','Browse API · OAuth','on','en uso'],['Etsy','Open API v3 · app gratis','off','sin correr'],['Amazon','PA-API 5.0 · cuenta con ventas','off','sin correr'],['Catawiki','páginas públicas · scraping lento','off','sin correr'],['Heritage','páginas públicas · scraping lento','off','sin correr']];
+  $('#sources').innerHTML=d.map(function(r){return '<div class="row"><div>'+r[0]+'</div><div class="acc">'+r[1]+'</div><div class="stt"><span class="ldot '+r[2]+'"></span>'+r[3]+'</div></div>'}).join('');
+})();
+
+/* ── 03 embudo ── */
+(function(){
+  var d=[['resultados de búsqueda',29961],['publicaciones únicas',3457],['meteoritos',3288],['con peso legible',2328]];
+  var W=460,rowH=46,H=d.length*rowH,s=svgRoot($('#chart-funnel'),W,H),max=d[0][1];
+  d.forEach(function(r,i){var yy=i*rowH,w=Math.max(6,r[1]/max*(W-80));
+    el('text',{x:0,y:yy+12,class:'svg-label'},s).textContent=r[0];
+    var p=delay(el('rect',{x:0,y:yy+18,width:w,height:14,style:'fill:'+(i===0?'var(--ink-3)':'var(--ink)'),class:'hbar-grow'},s),i*150);
+    el('text',{x:w+8,y:yy+30,class:'svg-val fade-late'},s).textContent=nf(r[1]);
+    bindTip(p,'<b>'+r[0]+'</b> · '+nf(r[1])+(i?'<br><span class="tk">'+nf(r[1]/d[i-1][1]*100)+' % del paso anterior</span>':''))});
+  el('text',{x:W,y:H-2,'text-anchor':'end',class:'svg-label'},s).textContent='escala lineal';
+})();
+
+/* ── 03 clasificación ── */
+(function(){
+  var W=1100,H=40,s=svgRoot($('#chart-class'),W,H),hp=hatch(s,'hC');
+  var d=[['meteorito',3288,'var(--ink)','categorías 3239 · 44608 · 114797, “meteor…” en el título, o “campo del cielo” + un peso'],['moneda',37,'var(--iron)','monedas de colección con incrustación de meteorito'],['otro',132,hp,'libros, discos, pinturas: coinciden las palabras por azar']];
+  var tot=3457;legend($('#leg-class'),d.map(function(r,i){return [r[2],r[0]+' · '+nf(r[1]),i===2?'hatch-sw':'']}));
+  var x=0;d.forEach(function(r,i){var w=Math.max(4,r[1]/tot*W-(i<2?2:0));
+    var p=delay(el('rect',{x:x,y:4,width:w,height:26,style:'fill:'+r[2]+(i===2?';stroke:var(--ink);stroke-width:1':''),class:'hbar-grow'},s),i*150);
+    bindTip(p,'<b>'+r[0]+'</b> · '+nf(r[1])+' ('+nf(r[1]/tot*100,1)+' %)<br><span class="tk">'+r[3]+'</span>');x+=w+2});
+  el('text',{x:10,y:21,style:'fill:var(--ring);font-family:var(--mono);font-size:12px',class:'fade-late'},s).textContent='95,1 % meteoritos';
+})();
+
+/* ── 04 línea + banda ── */
+var CAMP=[{k:'2019-01',t:2019.0,n:2236,w:1131,p:18.99,m:.78,lo:.50,hi:1.79,usd:99},{k:'2020-09',t:2020.67,n:1934,w:1164,p:22.00,m:.91,lo:.72,hi:2.00,usd:97},{k:'2021-05',t:2021.37,n:2524,w:1668,p:28.80,m:1.00,lo:.81,hi:1.99,usd:94},{k:'2023-01',t:2023.0,n:2789,w:1422,p:26.00,m:1.00,lo:.77,hi:2.09,usd:90}];
+(function(){
+  var W=640,H=340,L=40,R=20,T=20,B=34,s=svgRoot($('#chart-line'),W,H);
+  var x=function(t){return L+(t-2018.8)/(2023.2-2018.8)*(W-L-R)},y=function(v){return T+(H-T-B)*(1-v/2.4)};
+  [.5,1,1.5,2].forEach(function(v){el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:'gl'},s);el('text',{x:L-8,y:y(v)+4,'text-anchor':'end',class:'svg-label'},s).textContent=nf(v,1)});
+  el('line',{x1:L,x2:W-R,y1:y(0),y2:y(0),class:'base'},s);el('text',{x:L-8,y:y(0)+4,'text-anchor':'end',class:'svg-label'},s).textContent='0';
+  [2019,2020,2021,2022,2023].forEach(function(yr){el('text',{x:x(yr),y:H-10,'text-anchor':'middle',class:'svg-label'},s).textContent=yr});
+  var band='M'+CAMP.map(function(c){return x(c.t)+','+y(c.hi)}).join('L')+'L'+CAMP.slice().reverse().map(function(c){return x(c.t)+','+y(c.lo)}).join('L')+'Z';
+  el('path',{d:band,style:'fill:var(--iron);fill-opacity:.22',class:'fade-late'},s);
+  var pl=el('path',{d:'M'+CAMP.map(function(c){return x(c.t)+','+y(c.m)}).join('L'),fill:'none',style:'stroke:var(--ink)','stroke-width':2,class:'draw'},s);
+  pl.style.setProperty('--len',pl.getTotalLength());
+  var cross=el('line',{y1:T,y2:H-B,style:'stroke:var(--ink-3)','stroke-dasharray':'2 3',opacity:0},s);
+  var dots=CAMP.map(function(c){return el('circle',{cx:x(c.t),cy:y(c.m),r:5,style:'fill:var(--ink);stroke:var(--paper)','stroke-width':2,class:'fade-late'},s)});
+  [0,3].forEach(function(i){var c=CAMP[i];el('text',{x:x(c.t),y:y(c.m)-14,'text-anchor':'middle',class:'svg-val fade-late'},s).textContent=nf(c.m,2)});
+  el('text',{x:x(2022.2),y:y(1)+22,'text-anchor':'middle',class:'svg-val2 fade-late'},s).textContent='quieto desde 2021';
+  var ov=el('rect',{x:L,y:T,width:W-L-R,height:H-T-B,class:'hit'},s);
+  ov.addEventListener('mousemove',function(e){var r=s.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,bi=0;
+    CAMP.forEach(function(c,i){if(Math.abs(x(c.t)-px)<Math.abs(x(CAMP[bi].t)-px))bi=i});var c=CAMP[bi];
+    cross.setAttribute('x1',x(c.t));cross.setAttribute('x2',x(c.t));cross.setAttribute('opacity',1);
+    dots.forEach(function(d,i){d.setAttribute('r',i===bi?7:5);d.style.fill=i===bi?'var(--sig)':'var(--ink)'});
+    showTip(e,'<b>'+c.k+'</b> · mediana '+nf(c.m,2)+' US$/g<br><span class="tk">P25–P75 '+nf(c.lo,2)+'–'+nf(c.hi,2)+' · precio mediano US$'+nf(c.p,2)+'<br>'+nf(c.w)+' publicaciones con peso</span>')});
+  ov.addEventListener('mouseleave',function(){cross.setAttribute('opacity',0);dots.forEach(function(d){d.setAttribute('r',5);d.style.fill='var(--ink)'});hideTip()});
+  $('#tbl-camp').innerHTML='<tr><th>Campaña</th><th>Publ.</th><th>Con peso</th><th>Precio med.</th><th>US$/g</th><th>P25–P75</th><th>En US$</th></tr>'+CAMP.map(function(c){return '<tr><td>'+c.k+'</td><td>'+nf(c.n)+'</td><td>'+nf(c.w)+'</td><td>'+nf(c.p,2)+'</td><td>'+nf(c.m,2)+'</td><td>'+nf(c.lo,2)+'–'+nf(c.hi,2)+'</td><td>'+c.usd+' %</td></tr>'}).join('');
+})();
+(function(){
+  var W=360,H=124,B=20,T=18,s=svgRoot($('#chart-listings'),W,H),bw=W/4,y=function(v){return T+(H-T-B)*(1-v/3000)};
+  el('line',{x1:0,x2:W,y1:y(0),y2:y(0),class:'base'},s);
+  CAMP.forEach(function(c,i){var x=i*bw+bw*.24,w=bw*.52;
+    var p=delay(el('rect',{x:x,y:y(c.n),width:w,height:y(0)-y(c.n),style:'fill:var(--ink)',class:'bar-grow'},s),i*90);
+    el('text',{x:x+w/2,y:y(c.n)-5,'text-anchor':'middle',class:'svg-val fade-late'},s).textContent=nf(c.n);
+    el('text',{x:x+w/2,y:H-4,'text-anchor':'middle',class:'svg-label'},s).textContent=c.k;
+    bindTip(p,'<b>'+c.k+'</b> · '+nf(c.n)+' publicaciones<br><span class="tk">'+nf(c.w)+' con peso en US$</span>')});
+})();
+
+/* ── 05 matriz ── */
+(function(){
+  var rows=['< 10 g','10–50 g','50–100 g','100–500 g','0,5–1 kg','1–5 kg','> 5 kg'],cols=['2019-01','2020-09','2021-05','2023-01'];
+  var v=[[1.96,2.16,2.27,2.34],[.79,1,1,1.2],[.75,.73,.91,.85],[.74,.7,.78,.81],[.51,.72,.76,.67],[.42,.43,.5,.6],[.28,.31,.34,.52]];
+  var lo=Math.log(.28),hi=Math.log(2.34),pct=function(x){return Math.round(10+(Math.log(x)-lo)/(hi-lo)*90)};
+  var h=$('#heat'),html='<div></div>'+cols.map(function(c){return '<div class="hd">'+c+'</div>'}).join('');
+  rows.forEach(function(r,ri){html+='<div class="rl">'+r+'</div>';cols.forEach(function(c,ci){var p=pct(v[ri][ci]);
+    html+='<div class="cell" data-r="'+ri+'" data-c="'+ci+'" style="background:color-mix(in oklab,var(--ink) '+p+'%,var(--paper));color:'+(p>52?'var(--paper)':'var(--ink)')+';transition-delay:'+((ri*4+ci)*30)+'ms">'+nf(v[ri][ci],2)+(ri===6&&ci===3?'<sup>*</sup>':'')+'</div>'})});
+  h.innerHTML=html;$('#ramp').style.background='linear-gradient(90deg,color-mix(in oklab,var(--ink) 10%,var(--paper)),var(--ink))';
+  $$('#heat .cell').forEach(function(c){var ri=+c.dataset.r,ci=+c.dataset.c;
+    c.addEventListener('mouseenter',function(e){h.classList.add('hovering');$$('#heat .cell').forEach(function(o){o.classList.toggle('hl',+o.dataset.r===ri||+o.dataset.c===ci)});
+      var ch=(v[ri][ci]/v[ri][0]-1)*100;
+      showTip(e,'<b>'+rows[ri]+' · '+cols[ci]+'</b> · '+nf(v[ri][ci],2)+' US$/g<br><span class="tk">'+(ci?(ch>=0?'+':'')+nf(ch)+' % vs. 2019':'base 2019')+(ri===6&&ci===3?' · solo 12 piezas':'')+'</span>')});
+    c.addEventListener('mousemove',moveTip);c.addEventListener('mouseleave',function(){h.classList.remove('hovering');hideTip()})});
+})();
+
+/* ── 06 países ── */
+(function(){
+  var W=620,L=62,rowH=46;
+  var d=[['2019-01',[88,7,1,1,3]],['2020-09',[84,7,2,3,4]],['2021-05',[79,4,7,3,7]],['2023-01',[77,6,3,4,10]]];
+  var H=d.length*rowH,s=svgRoot($('#chart-country'),W,H),hp=hatch(s,'hP');
+  var keys=[['EE. UU.','var(--ink)'],['India','var(--iron)'],['China','var(--c3)'],['Francia','var(--c4)'],['Otros',hp]];
+  legend($('#leg-country'),keys.map(function(k,i){return [k[1],k[0],i===4?'hatch-sw':'']}));
+  var sc=(W-L-40)/100;
+  d.forEach(function(row,ri){var yy=ri*rowH+6,x=L;el('text',{x:0,y:yy+18,class:'svg-label'},s).textContent=row[0];
+    row[1].forEach(function(v,i){var last=i===4,w=v*sc-(last?0:2);
+      var p=delay(el('rect',{x:x,y:yy,width:w,height:26,style:'fill:'+keys[i][1]+(i>=3?';stroke:var(--ink);stroke-width:1':''),class:'hbar-grow'},s),ri*120+i*60);
+      bindTip(p,'<b>'+keys[i][0]+'</b> · '+row[0]+'<br><span class="tk">'+v+' % de las publicaciones</span>');
+      if(i===0)el('text',{x:x+8,y:yy+17,style:'fill:var(--ring);font-family:var(--mono);font-size:11.5px;font-weight:500',class:'fade-late'},s).textContent=v+' %';
+      if(last&&v>=7)el('text',{x:x+w+6,y:yy+17,class:'svg-val fade-late'},s).textContent=v+' %';
+      x+=w+2})});
+})();
+
+/* ── 06 dona ── */
+(function(){
+  var d=[['nunca cambiaron',539,'var(--ink)'],['subieron',187,'var(--iron)'],['bajaron',33,'var(--c3)']];
+  var tot=759,S=180,c=S/2,r=70,sw=20,s=svgRoot($('#chart-donut'),S,S),C=2*Math.PI*r,off=0;
+  el('circle',{cx:c,cy:c,r:r,fill:'none',style:'stroke:var(--faint)','stroke-width':sw},s);
+  d.forEach(function(x,i){var len=x[1]/tot*C-3;
+    var a=el('circle',{cx:c,cy:c,r:r,fill:'none',style:'stroke:'+x[2],'stroke-width':sw,'stroke-dasharray':'0 '+C,transform:'rotate(-90 '+c+' '+c+')','stroke-dashoffset':-off,class:'donut-seg'},s);
+    a.style.transition='stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1) '+(i*.25)+'s';a.dataset.len=len+' '+(C-len);
+    bindTip(a,'<b>'+x[0]+'</b><br><span class="tk">'+x[1]+' de '+tot+' · '+nf(x[1]/tot*100)+' %</span>');off+=x[1]/tot*C});
+  el('text',{x:c,y:c+8,'text-anchor':'middle',style:'fill:var(--ink);font-family:var(--grot);font-weight:300;font-size:40px;letter-spacing:-1.5px'},s).textContent='71 %';
+  el('text',{x:c,y:c+28,'text-anchor':'middle',class:'svg-label'},s).textContent='sin cambio';
+  $('#leg-donut').innerHTML=d.map(function(x){return '<span><i style="background:'+x[2]+'"></i><b class="mono" style="color:var(--ink);font-weight:500;min-width:34px">'+x[1]+'</b>'+x[0]+'</span>'}).join('')+'<span class="note" style="margin-top:6px">797 se repiten entre campañas; 292 en tres o más</span>';
+})();
+
+$$('[data-r]').forEach(function(n){io.observe(n)});
+
+/* cinta */
+(function(){var t='kenarab/cdc-analytics<i>●</i>R 164 KB · Python 15 KB<i>●</i>119 commits · 2018 → 2026<i>●</i>16 marketplaces · eBay Browse API<i>●</i>campaña 18·12·2026 · 3.288 meteoritos · 608 vendedores<i>●</i>US$ 1,84 M en oferta · 1.514 kg<i>●</i>mediana 0,78 → 1,00 US$/g<i>●</i>&lt; 10 g = 3,9× el gramo de 1–5 kg<i>●</i>HEAD 91a8329<i>●</i>';
+  $('#tk').innerHTML='<span>'+t+'</span><span>'+t+'</span>'})();
+
+/* títulos partidos por palabra */
+function split(n0){var d=0;function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var parts=c.textContent.split(/(\s+)/),fr=document.createDocumentFragment();parts.forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(' '));return}var w=document.createElement('span');w.className='w';var s=document.createElement('span');s.textContent=p;s.style.transitionDelay=(d++*42)+'ms';w.appendChild(s);fr.appendChild(w)});n.replaceChild(fr,c)}else if(c.nodeType===1)walk(c)})}walk(n0);n0.classList.add('sp')}
+$$('.sh h2, .hero h1').forEach(split);
+setTimeout(function(){$('.hero h1').classList.add('in')},120);
+
+/* contadores */
+(function(){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);
+  var n=e.target,end=+n.dataset.count,dec=+(n.dataset.dec||0),pre=n.dataset.prefix||'';if(reduce){n.textContent=pre+nf(end,dec);return}var t0=performance.now(),D=1500;
+  (function st(t){var p=Math.min(1,(t-t0)/D),q=1-Math.pow(1-p,3);n.textContent=pre+nf(end*q,dec);if(p<1)requestAnimationFrame(st)})(t0)})},{threshold:.4});
+  $$('[data-count]').forEach(function(n){o.observe(n)})})();
+
+/* marcas de sección en la barra */
+var segs=$('#segs');
+function buildSegs(){var h=root.scrollHeight-innerHeight;segs.innerHTML='';secs.forEach(function(s){if(s.dataset.n==='00')return;var p=Math.min(1,(s.getBoundingClientRect().top+scrollY)/h);segs.insertAdjacentHTML('beforeend','<a href="#'+s.id+'" title="'+s.dataset.n+' · '+s.dataset.title+'" style="left:'+(p*100).toFixed(2)+'%"></a>')})}
+buildSegs();addEventListener('load',buildSegs);addEventListener('resize',buildSegs);
+
+/* retícula */
+(function(){var c=$('#cur');if(!matchMedia('(pointer:fine)').matches)return;root.classList.add('fine');var lab=c.querySelector('i');
+  addEventListener('pointermove',function(e){c.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';c.classList.add('on');
+    var t=e.target;if(!t||!t.closest)return;c.classList.toggle('act',!!t.closest('a,button,summary,#scrub,.cell,.hit,rect,circle'));
+    var l=t.closest('[data-cur]');if(l){lab.textContent=l.dataset.cur;c.classList.add('lab')}else c.classList.remove('lab')});
+  root.addEventListener('pointerleave',function(){c.classList.remove('on')});
+  addEventListener('pointerdown',function(){c.classList.add('dn')});addEventListener('pointerup',function(){c.classList.remove('dn')})})();
+
+/* ── audio sincronizado ── */
+var CH=[{t:0,id:'s1',n:'01 · Qué es'},{t:19.52,id:'s2',n:'02 · Cómo funciona'},{t:47.8,id:'s3',n:'03 · Campaña 2026'},{t:63.68,id:'s4',n:'04 · Precio por gramo'},{t:77.24,id:'s5',n:'05 · Tamaño'},{t:87.54,id:'s6',n:'06 · Quién vende'},{t:102.26,id:'s7',n:'07 · Cuidados'}];
+var au=$('#audio'),icon=$('#icon'),scrub=$('#scrub'),fillp=$('#fillp'),follow=$('#follow'),DUR=121.0,cur=-1,followOn=true;
+var fmt=function(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')};
+function ticks(){$$('#scrub .tk2').forEach(function(t){t.remove()});CH.slice(1).forEach(function(c){var t=document.createElement('span');t.className='tk2';t.style.left=(c.t/DUR*100)+'%';t.title=c.n;scrub.appendChild(t)})}
+ticks();
+au.addEventListener('loadedmetadata',function(){if(isFinite(au.duration)){DUR=au.duration;ticks();$('#time').textContent='0:00 / '+fmt(DUR)}});
+function toggle(){if(au.paused)au.play();else au.pause()}
+function setIcon(p){icon.innerHTML=p?'<rect x="6" y="4" width="4" height="16" fill="currentColor"/><rect x="14" y="4" width="4" height="16" fill="currentColor"/>':'<path d="M6 4v16l14-8z" fill="currentColor"/>';document.body.classList.toggle('paused',!p);$('#runaud').innerHTML=(p?'❚❚ ':'▶ ')+'<span class="w">Audio </span>'+(p?fmt(au.currentTime):'2:01')}
+$('#play').onclick=toggle;$('#runaud').onclick=toggle;
+au.onplay=function(){setIcon(true);$('#dock').classList.remove('hide')};au.onpause=function(){setIcon(false)};
+au.onended=function(){setIcon(false);secs.forEach(function(s){s.classList.remove('speaking')});cur=-1;$('#chap').textContent='Fin · volvé a escuchar cuando quieras'};
+au.ontimeupdate=function(){var t=au.currentTime;fillp.style.width=(t/DUR*100)+'%';$('#time').textContent=fmt(t)+' / '+fmt(DUR);
+  if(!au.paused)$('#runaud').innerHTML='❚❚ <span class="w">Audio </span>'+fmt(t);
+  var i=0;CH.forEach(function(c,k){if(t>=c.t)i=k});
+  if(i!==cur&&!au.paused){cur=i;secs.forEach(function(s){s.classList.toggle('speaking',s.id===CH[i].id)});$('#chap').textContent=CH[i].n;
+    if(followOn)$('#'+CH[i].id).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}};
+scrub.onclick=function(e){var r=scrub.getBoundingClientRect();au.currentTime=Math.max(0,(e.clientX-r.left)/r.width*DUR);cur=-1;if(au.paused)au.play()};
+function setFollow(v){followOn=v;follow.classList.toggle('on',v)}
+follow.onclick=function(){setFollow(!followOn)};
+$$('.seek').forEach(function(b){b.onclick=function(){au.currentTime=CH[+b.dataset.ch].t+0.01;cur=-1;au.play()}});
+
+/* teclas */
+addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;var t=e.target;if(t&&t.matches&&t.matches('input,textarea,[contenteditable]'))return;var k=e.key;
+  if(k==='Escape'){idx(false);helpOn(false);$('#grid').classList.remove('on');return}
+  if(k===' '&&!(t&&t.matches&&t.matches('button,summary'))){e.preventDefault();toggle()}
+  else if(k==='ArrowRight'||k==='j'){e.preventDefault();goSec(1)}else if(k==='ArrowLeft'||k==='k'){e.preventDefault();goSec(-1)}
+  else if(k==='i'||k==='I')idx(!$('#idx').classList.contains('on'));else if(k==='t'||k==='T')$('#theme').click();
+  else if(k==='f'||k==='F')setFollow(!followOn);else if(k==='g'||k==='G')$('#grid').classList.toggle('on');else if(k==='?')helpOn()});
+
+/* bucle */
+var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll()})}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+})();
+</script>
+</body>
+</html>
